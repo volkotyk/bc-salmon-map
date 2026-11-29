@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T22:13Z",
+ "generated": "2026-11-29T22:52Z",
  "testfish": [],
  "reports": [
   {
@@ -39,7 +39,7 @@
    "src": "Fred's Custom Tackle",
    "title": "Fishing Report | Chilliwack/Vedder River",
    "url": "https://fredscustomtackle.com/blogs/fishing-reports/fishing-report",
-   "date": "2026-11-03",
+   "date": "2026-11-04",
    "sp": ["chinook", "coho", "chum"],
    "w": ["chilliwack"]
   }
