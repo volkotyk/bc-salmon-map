@@ -1,7 +1,15 @@
 {
- "generated": "2026-12-03T18:27Z",
+ "generated": "2026-12-04T22:39Z",
  "testfish": [],
  "reports": [
+  {
+   "src": "Pacific Angler",
+   "title": "Pacific Angler Friday Fishing Report: December 4, 2026",
+   "url": "https://www.pacificangler.ca/blogs/learn/pacific-angler-friday-fishing-report-december-4-2026",
+   "date": "2026-12-04",
+   "sp": ["chinook", "coho", "chum"],
+   "w": ["squamish", "stave", "harrison", "chehalis", "28-1"]
+  },
   {
    "src": "Pacific Angler",
    "title": "Pacific Angler Friday Fishing Report: November 27, 2026",
@@ -17,14 +25,6 @@
    "date": "2026-11-20",
    "sp": ["chinook", "coho", "chum"],
    "w": ["chilliwack", "squamish", "stave", "harrison", "chehalis"]
-  },
-  {
-   "src": "Pacific Angler",
-   "title": "Pacific Angler Friday Fishing Report: November 13, 2026",
-   "url": "https://www.pacificangler.ca/blogs/learn/fridayfishingreport_nov13_2026",
-   "date": "2026-11-13",
-   "sp": ["chinook", "coho", "chum"],
-   "w": ["chilliwack", "squamish", "stave", "harrison", "chehalis", "28-1", "28-8"]
   },
   {
    "src": "Reddit r/fishingBC",
