@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T05:24Z",
+ "generated": "2026-12-09T01:22Z",
  "testfish": [],
  "reports": [
   {
@@ -25,15 +25,6 @@
    "date": "2026-11-20",
    "sp": ["chinook", "coho", "chum"],
    "w": ["chilliwack", "squamish", "stave", "harrison", "chehalis"]
-  },
-  {
-   "src": "Reddit r/fishingBC",
-   "title": "I couldn't catch salmon if my life depended on it",
-   "url": "https://www.reddit.com/r/fishingBC/comments/1xrycu6/i_couldnt_catch_salmon_if_my_life_depended_on_it/",
-   "date": "2026-11-09",
-   "sp": ["chum"],
-   "w": ["chilliwack"],
-   "reddit": true
   },
   {
    "src": "Fred's Custom Tackle",
