@@ -6,7 +6,7 @@ name: Update DFO rules and deploy
 #      build/status.json gets "pending", and an issue is opened (once per new problem).
 #   2. Changed rules / status / snapshots are committed back to main.
 #   3. build/fetch_reports.py gets the "running now" panel data (DFO and PSC test fisheries,
-#      tackle shop reports, Reddit; Instagram, TikTok and Facebook through Apify on the first daily run).
+#      tackle shop reports; Instagram, TikTok and Facebook through Apify on the first daily run).
 #      A failed source is a warning and keeps its previous data.
 #      When the data changed, build/reports.json is committed: git history is the daily snapshot.
 #   4. build/fetch_hydro.py gets the water level of the last 14 days at the ECCC gauges of the map rivers.

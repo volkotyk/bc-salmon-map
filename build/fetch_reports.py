@@ -6,8 +6,8 @@ Three kinds of source:
                  PSC Whonnock (Maple Ridge) and Qualark (near Yale; Sockeye, Pink) from PSC PDF tables
   shop reports   weekly fishing reports of tackle shops (Atom feed): title, date, link,
                  species and map waters named in the text
-  posts          Reddit (public feeds) and Instagram, TikTok, a Facebook group (Apify scrapers,
-                 only with APIFY_TOKEN set): filtered posts, same fields as the shop reports
+  posts          Instagram, TikTok, a Facebook group (Apify scrapers, only with APIFY_TOKEN set):
+                 filtered posts, same fields as the shop reports
 
 Writes reports.json next to this script. The file is committed: git history keeps a daily snapshot,
 and a local build has data without the network. A source that fails keeps its data from the previous
@@ -30,7 +30,6 @@ OUT = HERE / "reports.json"
 UA = "bc-salmon-map-reports/1.0 (+https://github.com/volkotyk/bc-salmon-map)"
 # The Shopify edge answers 429 "local_rate_limited" to the first request when an unknown User-Agent comes
 # from a cloud network (GitHub runners). A UA that starts with the real library token gets the feed.
-# Reddit limits a UA that starts with the library token, so the other sources keep the project name first.
 # Both UAs name the client and the project; neither imitates a browser.
 SHOP_UA = f"Python-urllib/{urllib.request.__version__} {UA}"
 
@@ -59,12 +58,8 @@ FEEDS = [
 ]
 KEEP_REPORTS = 3          # newest reports kept per feed
 
-# Reddit: the public Atom feed of the newest posts (no API key). Most posts are questions, so a post
-# counts as a report only when it names a map water, salmon, and a catch or fish-condition word, and
-# its title is not a question. Posts stay in the snapshot for KEEP_DAYS, also after they leave the feed.
-REDDIT = ["fishingBC", "chilliwack"]
-REDDIT_FEED = "https://www.reddit.com/r/{}/new.rss?limit=100"
-SALMON_RE = re.compile(r"\bsalmon\b", re.I)
+# Social post filter (social_posts): most posts are questions. A post counts when it names a map water and a
+# species, salmon or a catch or fish-condition word, and its title is not a question.
 # "catch" alone is left out: questions use it too ("hoping to catch a coho").
 CATCH_RE = re.compile(r"\b(?:caught|landed|hooked|fish on|limit(?:ed)? out|beached|bit(?:e|ing)|slow|dead|"
                       r"skunked|no fish|plenty|lots of|school of|rolling|jumping|fresh (?:fish|run)|run is)\b", re.I)
@@ -131,7 +126,7 @@ def fetch(url, data=None, ua=UA):
             last = e
             if attempt == 2:
                 break
-            # 429 Too Many Requests (Reddit, Shopify): wait as the server asks (Retry-After), up to a minute.
+            # 429 Too Many Requests (Shopify): wait as the server asks (Retry-After), up to a minute.
             limited = getattr(e, "code", 0) == 429
             asked = (e.headers.get("Retry-After") or "") if limited and e.headers else ""
             time.sleep(min(60, int(asked)) if asked.isdigit() else (20 if limited else 5) * (attempt + 1))
@@ -317,45 +312,6 @@ def shop_reports(name, url, title_re):
                     "w": [k for k, rx in WATERS_RE.items() if rx.search(body)]})
     out.sort(key=lambda r: r["date"], reverse=True)
     return out[:KEEP_REPORTS]
-
-
-def reddit_reports(sub, today):
-    root = ET.fromstring(fetch(REDDIT_FEED.format(sub)))
-    since, out = (today - timedelta(days=KEEP_DAYS)).isoformat(), []
-    for e in root.iter(ATOM + "entry"):
-        title = re.sub(r"\s+", " ", e.findtext(ATOM + "title", "")).strip()
-        link = next((l.get("href") for l in e.iter(ATOM + "link")), None)
-        stamp = (e.findtext(ATOM + "published") or e.findtext(ATOM + "updated") or "")[:10]
-        # The feed body ends with "submitted by /u/<name> [link] [comments]": the name is not kept.
-        body = re.sub(r"submitted by\s+/u/\S+.*$", "", text_of(e.findtext(ATOM + "content", "")))
-        text = f"{title} {body}"
-        w = [k for k, rx in WATERS_RE.items() if rx.search(text)]
-        sp = [k for k, rx in SPECIES_RE.items() if rx.search(text)]
-        if not (link and link.startswith("https://") and stamp >= since and w and (sp or SALMON_RE.search(text))
-                and CATCH_RE.search(text) and not QUESTION_RE.search(title)):
-            continue
-        out.append({"src": f"Reddit r/{sub}", "title": title[:140], "url": link, "date": stamp, "sp": sp, "w": w, "reddit": True})
-    return out
-
-
-def reddit(prev, today):
-    since, out = (today - timedelta(days=KEEP_DAYS)).isoformat(), []
-    for i, sub in enumerate(REDDIT):
-        if i:
-            time.sleep(5)               # two requests a few seconds apart: well inside Reddit's rate limit
-        src = f"Reddit r/{sub}"
-        old = [r for r in prev.get("reports", []) if r.get("src") == src and r.get("date", "") >= since]
-        try:
-            got = reddit_reports(sub, today)
-        except Exception as e:
-            warn(f"{src}: {e} (kept {len(old)} posts of the previous snapshot)", e)
-            got = []
-        # Keep the posts of earlier runs too: a busy subreddit pushes a post out of the feed in days.
-        urls = {r["url"] for r in got}
-        merged = got + [r for r in old if r["url"] not in urls]
-        print(f"{src}: {len(got)} matching posts in the feed, {len(merged)} kept")
-        out += merged
-    return out
 
 
 # ---------- social posts: Apify scrapers (Instagram, TikTok, a public Facebook group) ----------
@@ -647,7 +603,7 @@ def main():
     except (OSError, ValueError):
         prev = {}
     today = datetime.now(timezone(timedelta(hours=-8))).date()     # Pacific standard time is close enough for a date
-    auto = reports(prev) + reddit(prev, today)
+    auto = reports(prev)
     manual = [r for r in manual_reports(today, waters, known) if r["url"] not in {a["url"] for a in auto} or not r["url"]]
     # A social post that is also a manual row shows once, with the title written by hand.
     by_hand = {url_key(r["url"]) for r in manual if r["url"]}
