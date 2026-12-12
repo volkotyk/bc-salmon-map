@@ -11,7 +11,7 @@
   --paper:#f4f6f3; --panel:#ffffff; --line:#d7dfdc; --focus:#0b5563;
   --sea:#c3d6dd; --land:#eceee6; --land-edge:#b9c4bf; --us:#e2e1da; --lake:#b2cdd6; --river:#8fb3c0;
   --label:#3b4c50; --halo:#ffffff;
-  --c-chinook:#be5b03; --c-coho:#1781da; --c-both:#793d9c; --c-chum:#178560; --c-pink:#e03699; --c-sockeye:#9d0126;
+  --c-chinook:#be5b03; --c-coho:#1781da; --c-both:#793d9c; --c-chum:#178560; --c-pink:#e03699; --c-sockeye:#9d0126; --c-steelhead:#0b7f8c;
   --c-release:#b58a00; --c-closed:#95a0a0; --c-fraser:#b42318; --c-water:#1f6390;
   --chip-bg:#eef2f0;
   --tile-filter:none;
@@ -26,7 +26,7 @@
     --paper:#0e1719; --panel:#142124; --line:#26383b; --focus:#6cc3cf;
     --sea:#0c1d24; --land:#1b2927; --land-edge:#2f4340; --us:#172220; --lake:#12303a; --river:#2c5866;
     --label:#b7c6c4; --halo:#0e1719;
-    --c-chinook:#d57403; --c-coho:#2782bb; --c-both:#a572f0; --c-chum:#33ab6c; --c-pink:#ed1baa; --c-sockeye:#d91638;
+    --c-chinook:#d57403; --c-coho:#2782bb; --c-both:#a572f0; --c-chum:#33ab6c; --c-pink:#ed1baa; --c-sockeye:#d91638; --c-steelhead:#34c3cf;
     --c-release:#e3c04b; --c-closed:#5e6b6b; --c-fraser:#f2786d; --c-water:#7cc0e6;
     --chip-bg:#1c2c2f;
     --tile-filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.85) saturate(.6);
@@ -38,7 +38,7 @@
   --paper:#0e1719; --panel:#142124; --line:#26383b; --focus:#6cc3cf;
   --sea:#0c1d24; --land:#1b2927; --land-edge:#2f4340; --us:#172220; --lake:#12303a; --river:#2c5866;
   --label:#b7c6c4; --halo:#0e1719;
-  --c-chinook:#d57403; --c-coho:#2782bb; --c-both:#a572f0; --c-chum:#33ab6c; --c-pink:#ed1baa; --c-sockeye:#d91638;
+  --c-chinook:#d57403; --c-coho:#2782bb; --c-both:#a572f0; --c-chum:#33ab6c; --c-pink:#ed1baa; --c-sockeye:#d91638; --c-steelhead:#34c3cf;
   --c-release:#e3c04b; --c-closed:#5e6b6b; --c-fraser:#f2786d; --c-water:#7cc0e6;
   --chip-bg:#1c2c2f;
   --tile-filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.85) saturate(.6);
@@ -422,6 +422,7 @@ summary{cursor:pointer;font:600 15px var(--f-display);letter-spacing:.04em;text-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script id="geo" type="application/json">__GEO__</script>
 <script id="data-rules" type="application/json">__RULES__</script>
+<script id="data-steelhead" type="application/json">__STEELHEAD__</script>
 <script id="data-status" type="application/json">__STATUS__</script>
 <script id="data-species" type="application/json">__SPECIES__</script>
 <script id="reports" type="application/json">__REPORTS__</script>
@@ -433,6 +434,8 @@ const GEO = JSON.parse(document.getElementById('geo').textContent);
 const REPORTS = (() => { try { return JSON.parse(document.getElementById('reports').textContent); } catch { return {}; } })();
 // Built by build/fetch_hydro.py; empty ({}) when the build had no network for it.
 const HYDRO = (() => { try { return JSON.parse(document.getElementById('hydro').textContent); } catch { return {}; } })();
+// Steelhead rules, kept by hand from the BC Freshwater Fishing Regulations Synopsis: build/manual/steelhead.json, checked by build/steelhead.py.
+const SH = JSON.parse(document.getElementById('data-steelhead').textContent);
 
 // ---------- language ----------
 // Order: #en / #fr / #uk in the URL, then the viewer's saved choice, then English.
@@ -472,7 +475,7 @@ const I18N = {
     eyebrow: 'B.C. · Lower Mainland · прісні та солоні води',
     h1: 'Де ловити лосося',
     lede: 'Оберіть вид і дату. Лінії на карті — річки й озера Регіону 2, заливка — морські підзони Area 28 і 29. Натисніть будь-де на карті, щоб прокласти туди маршрут або зберегти місце.',
-    spLabel: 'Вид лосося', dateLabel: 'Дата риболовлі', today: 'Сьогодні', mapLabel: 'Карта водойм Lower Mainland',
+    spLabel: 'Вид риби', dateLabel: 'Дата риболовлі', today: 'Сьогодні', mapLabel: 'Карта водойм Lower Mainland',
     sheetExpand: 'Розгорнути панель', sheetCollapse: 'Згорнути панель',
     themeDark: 'Темна тема', themeLight: 'Світла тема',
     legendTitle: 'Легенда', legendHint: 'Лінії — річки, заливка — морські підзони', legendToggle: 'Натисніть рядок, щоб сховати або показати його на карті',
@@ -510,6 +513,14 @@ const I18N = {
     searchOffline: 'Пошук місць зараз недоступний. Координати й назви водойм працюють.',
     searchCoords: 'Координати', searchWater: tidal => tidal ? 'Морська зона на карті' : 'Водойма на карті',
     spHint: 'Натисніть на вид, щоб побачити, як він виглядає.',
+    legendNoData: 'Солона вода: правил стілхеда тут немає',
+    shTidal: 'Правил стілхеда для солоної води на цій карті немає',
+    shTidalOnly: 'Правил стілхеда для солоної води на цій карті немає. Оберіть ліцензію «Прісна» або «Обидві».',
+    shTidalNote: 'Стілхед: карта не показує правил для солоної води. Перевірте правила DFO для припливних вод.',
+    shSource: d => `Стілхед: правила з BC Freshwater Fishing Regulations Synopsis 2025–2027, Регіон 2 (перевірено ${d}). Зміни посеред сезону — на gov.bc.ca/FishingRegulations.`,
+    shPending: 'На gov.bc.ca є зміна правил, якої карта ще не має: нова зміна посеред сезону або новий PDF Регіону 2. Перевірте джерело, перш ніж ловити стілхеда.',
+    shOld: d => `Правила стілхеда на карті взято з Synopsis, що діяв до ${d}. Перевірте нові правила на gov.bc.ca/FishingRegulations.`,
+    shCardNote: 'Регіональна квота Регіону 2 рахує заводського стілхеда понад 50 см. Фото для цього виду на карті немає.',
     spCardTitle: sp => `Як розпізнати: ${sp}`,
     phaseOcean: 'У морі (Area 28 і 29) і на початку ходу в річку', phaseSpawn: 'Нерестовий самець у річці',
     spCardNote: 'Заводська риба (hatchery marked) не має жирового плавця — маленького плавця на спині біля хвоста. На його місці є загоєний шрам. Малюнки нересту показують самців; у самиць нерестові ознаки слабші.',
@@ -555,8 +566,16 @@ const I18N = {
         <li>Лише гачок без зазубрини, цілий рік. З 1 вересня до 31 березня — лише гачок з одним вістрям і відстанню від вістря до цівки не більше 22 мм.</li>
         <li>Мінімальний розмір: чавича (Chinook) — 62 см; кижуч (Coho), кета (Chum), горбуша (Pink), нерка (Sockeye) — 30 см.</li>
         <li>Статуси DFO для Area 28 і 29 не мають дати завершення, тому для будь-якої вибраної дати сторінка показує поточний стан. Виняток — сезонні закриття з датами, наприклад гирло Fraser.</li>
-        <li>Правила на карті щодня автоматично оновлюються зі сторінок DFO. Якщо DFO змінить щось незвичне, оновлення зупиняється, і сторінка показує попередження.</li></ul>`,
-    foot: `Джерела: <a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/fresh-douce/region2-eng.html" target="_blank" rel="noopener">DFO Region 2</a>, <a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/tidal-maree/a-s28-eng.html" target="_blank" rel="noopener">DFO Area 28</a>, <a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/tidal-maree/a-s29-eng.html" target="_blank" rel="noopener">DFO Area 29</a>, межі підзон — шар DFO PFMA Subareas 1:50 000, рівень води — <a href="https://wateroffice.ec.gc.ca/" target="_blank" rel="noopener">ECCC Water Office</a>. Межі ділянок на річках приблизні: точний опис є у вікні водойми. Правила змінюються через fishery notices, тому перевірте джерело перед виїздом. Картографічні дані © учасники OpenStreetMap (ODbL).`,
+        <li>Правила на карті щодня автоматично оновлюються зі сторінок DFO. Якщо DFO змінить щось незвичне, оновлення зупиняється, і сторінка показує попередження.</li></ul>
+      <h3>Стілхед (Steelhead): прісні води Регіону 2</h3><ul>
+        <li>Дикого стілхеда (з жировим плавцем) завжди відпускають. Залишити можна лише заводського.</li>
+        <li>Денна квота: не більше 2 заводських стілхедів понад 50 см; з річок — лише заводська риба. Квота володіння — дві денні квоти.</li>
+        <li>Річна квота: 10 стілхедів за ліцензійний рік для всієї BC.</li>
+        <li>Коли ви взяли денну квоту заводського стілхеда на воді, припиніть ловити на цій воді до кінця дня.</li>
+        <li>Щоб ловити стілхеда, базову ліцензію треба доповнити маркою Conservation Surcharge Stamp (Steelhead).</li>
+        <li>У всіх річках Регіону 2 увесь рік — лише один гачок без зазубрини. Мертву рибу як наживку можна брати лише для осетра.</li>
+        <li>Джерело: <a href="${SH.source.url}" target="_blank" rel="noopener">BC Freshwater Fishing Regulations Synopsis 2025–2027, Регіон 2</a>. Карта переносить ці правила вручну. Зміни посеред сезону: <a href="${SH.source.inSeason}" target="_blank" rel="noopener">gov.bc.ca</a>. Правил стілхеда для солоної води карта не показує.</li></ul>`,
+    foot: `Джерела: <a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/fresh-douce/region2-eng.html" target="_blank" rel="noopener">DFO Region 2</a>, <a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/tidal-maree/a-s28-eng.html" target="_blank" rel="noopener">DFO Area 28</a>, <a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/tidal-maree/a-s29-eng.html" target="_blank" rel="noopener">DFO Area 29</a>, межі підзон — шар DFO PFMA Subareas 1:50 000, стілхед — <a href="${SH.source.url}" target="_blank" rel="noopener">BC Freshwater Fishing Regulations Synopsis</a>, рівень води — <a href="https://wateroffice.ec.gc.ca/" target="_blank" rel="noopener">ECCC Water Office</a>. Межі ділянок на річках приблизні: точний опис є у вікні водойми. Правила змінюються через fishery notices, тому перевірте джерело перед виїздом. Картографічні дані © учасники OpenStreetMap (ODbL).`,
   },
   en: {
     title: 'Metro Vancouver Salmon Map',
@@ -606,6 +625,14 @@ const I18N = {
     searchOffline: 'Place search is not available now. Coordinates and water names still work.',
     searchCoords: 'Coordinates', searchWater: tidal => tidal ? 'Tidal area on the map' : 'Water on the map',
     spHint: 'Tap a species to see what it looks like.',
+    legendNoData: 'Tidal: no steelhead rules on this map',
+    shTidal: 'This map has no steelhead rules for tidal waters',
+    shTidalOnly: 'This map has no steelhead rules for tidal waters. Pick the Freshwater or Both licence.',
+    shTidalNote: 'Steelhead: this map does not show the tidal rules. Check the DFO tidal regulations.',
+    shSource: d => `Steelhead: rules from the BC Freshwater Fishing Regulations Synopsis 2025–2027, Region 2 (checked ${d}). In-season changes are on gov.bc.ca/FishingRegulations.`,
+    shPending: 'gov.bc.ca shows a rule change that this map does not have yet: a new in-season change or a new Region 2 PDF. Check the source before you fish for steelhead.',
+    shOld: d => `The steelhead rules on this map come from the Synopsis that was in force until ${d}. Check the new rules on gov.bc.ca/FishingRegulations.`,
+    shCardNote: 'The Region 2 quota counts hatchery steelhead over 50 cm. The map has no photo of this species.',
     spCardTitle: sp => `How to identify: ${sp}`,
     phaseOcean: 'At sea (Areas 28 and 29) and early in the river run', phaseSpawn: 'Spawning male in the river',
     spCardNote: 'A hatchery marked fish has no adipose fin (the small fin on the back near the tail); a healed scar is in its place. The spawning drawings show males; females have weaker spawning features.',
@@ -650,8 +677,16 @@ const I18N = {
         <li>Barbless hooks year round. From Sep 1 to Mar 31, single-point hooks only, max. 22 mm from point to shank.</li>
         <li>Minimum size: Chinook 62 cm; Coho, Chum, Pink and Sockeye 30 cm.</li>
         <li>DFO statuses for Areas 28 and 29 have no end date, so for any selected date the page shows the current status. Dated seasonal closures, such as the Fraser mouth, follow the selected date.</li>
-        <li>The map updates itself from the DFO pages every day. If DFO changes something unusual, the update stops and the page shows a warning.</li></ul>`,
-    foot: `Sources: <a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/fresh-douce/region2-eng.html" target="_blank" rel="noopener">DFO Region 2</a>, <a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/tidal-maree/a-s28-eng.html" target="_blank" rel="noopener">DFO Area 28</a>, <a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/tidal-maree/a-s29-eng.html" target="_blank" rel="noopener">DFO Area 29</a>; subarea boundaries from the DFO PFMA Subareas 1:50,000 layer; water levels from the <a href="https://wateroffice.ec.gc.ca/" target="_blank" rel="noopener">ECCC Water Office</a>. River section boundaries on the map are approximate; the exact description is in each water's popup. Rules change through fishery notices, so check the source before you go. Map data © OpenStreetMap contributors (ODbL).`,
+        <li>The map updates itself from the DFO pages every day. If DFO changes something unusual, the update stops and the page shows a warning.</li></ul>
+      <h3>Steelhead: Region 2 fresh waters</h3><ul>
+        <li>Release all wild steelhead (with an adipose fin). Only hatchery steelhead can be retained.</li>
+        <li>Daily quota: 2 hatchery steelhead over 50 cm at most; fish from streams must be hatchery fish. The possession quota is 2 daily quotas.</li>
+        <li>Annual quota: 10 steelhead per licence year for all of B.C.</li>
+        <li>When you retain your daily quota of hatchery steelhead from a water, stop fishing that water for the rest of the day.</li>
+        <li>To fish for steelhead, your basic licence needs a Conservation Surcharge Stamp (Steelhead).</li>
+        <li>Single barbless hook in all streams of Region 2, all year. Dead fin fish as bait only when fishing for sturgeon.</li>
+        <li>Source: <a href="${SH.source.url}" target="_blank" rel="noopener">BC Freshwater Fishing Regulations Synopsis 2025–2027, Region 2</a>. The map copies these rules by hand. In-season changes: <a href="${SH.source.inSeason}" target="_blank" rel="noopener">gov.bc.ca</a>. The map does not show steelhead rules for tidal waters.</li></ul>`,
+    foot: `Sources: <a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/fresh-douce/region2-eng.html" target="_blank" rel="noopener">DFO Region 2</a>, <a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/tidal-maree/a-s28-eng.html" target="_blank" rel="noopener">DFO Area 28</a>, <a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/tidal-maree/a-s29-eng.html" target="_blank" rel="noopener">DFO Area 29</a>; subarea boundaries from the DFO PFMA Subareas 1:50,000 layer; steelhead from the <a href="${SH.source.url}" target="_blank" rel="noopener">BC Freshwater Fishing Regulations Synopsis</a>; water levels from the <a href="https://wateroffice.ec.gc.ca/" target="_blank" rel="noopener">ECCC Water Office</a>. River section boundaries on the map are approximate; the exact description is in each water's popup. Rules change through fishery notices, so check the source before you go. Map data © OpenStreetMap contributors (ODbL).`,
   },  fr: {
     title: 'Carte du saumon de Metro Vancouver',
     checked: dt => `Règles du MPO vérifiées le <b>${dt}</b>.`, notChecked: 'La vérification automatique du MPO n\'a pas été lancée pour cette copie.',
@@ -700,6 +735,14 @@ const I18N = {
     searchOffline: 'La recherche de lieux n\'est pas disponible. Les coordonnées et les noms des eaux fonctionnent.',
     searchCoords: 'Coordonnées', searchWater: tidal => tidal ? 'Zone à marée sur la carte' : 'Cours d\'eau sur la carte',
     spHint: 'Touchez une espèce pour voir à quoi elle ressemble.',
+    legendNoData: 'Marée : pas de règles du steelhead sur cette carte',
+    shTidal: 'Cette carte n\'a pas de règles du steelhead pour les eaux à marée',
+    shTidalOnly: 'Cette carte n\'a pas de règles du steelhead pour les eaux à marée. Choisissez le permis Eau douce ou Les deux.',
+    shTidalNote: 'Steelhead : cette carte ne montre pas les règles en eaux à marée. Consultez la réglementation du MPO pour les eaux à marée.',
+    shSource: d => `Steelhead : règles du BC Freshwater Fishing Regulations Synopsis 2025–2027, Région 2 (vérifiées le ${d}). Changements en cours de saison : gov.bc.ca/FishingRegulations.`,
+    shPending: 'gov.bc.ca montre un changement de règles que cette carte n\'a pas encore : un nouveau changement en cours de saison ou un nouveau PDF de la Région 2. Vérifiez la source avant de pêcher le steelhead.',
+    shOld: d => `Les règles du steelhead de cette carte viennent du Synopsis en vigueur jusqu'au ${d}. Vérifiez les nouvelles règles sur gov.bc.ca/FishingRegulations.`,
+    shCardNote: 'Le quota de la Région 2 compte le steelhead d\'écloserie de plus de 50 cm. La carte n\'a pas de photo de cette espèce.',
     spCardTitle: sp => `Comment l'identifier : ${sp}`,
     phaseOcean: 'En mer (secteurs 28 et 29) et au début de la montaison', phaseSpawn: 'Mâle en frai dans la rivière',
     spCardNote: 'Un poisson marqué d\'écloserie n\'a pas de nageoire adipeuse (la petite nageoire sur le dos, près de la queue); une cicatrice guérie la remplace. Les dessins en frai montrent des mâles; chez les femelles, les signes du frai sont moins marqués.',
@@ -745,8 +788,16 @@ const I18N = {
         <li>Hameçons sans ardillon toute l'année. Du 1<sup>er</sup> sept. au 31 mars, hameçons à une seule pointe seulement, 22 mm au plus entre la pointe et la tige.</li>
         <li>Taille minimale : quinnat 62 cm; coho, kéta, rose et rouge 30 cm.</li>
         <li>Les statuts du MPO pour les secteurs 28 et 29 n'ont pas de date de fin : pour toute date choisie, la page montre le statut actuel. Les fermetures saisonnières datées, comme l'embouchure du Fraser, suivent la date choisie.</li>
-        <li>La carte se met à jour chaque jour à partir des pages du MPO. Si le MPO change quelque chose d'inhabituel, la mise à jour s'arrête et la page affiche un avertissement.</li></ul>`,
-    foot: `Sources : <a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/fresh-douce/region2-fra.html" target="_blank" rel="noopener">MPO Région 2</a>, <a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/tidal-maree/a-s28-fra.html" target="_blank" rel="noopener">MPO secteur 28</a>, <a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/tidal-maree/a-s29-fra.html" target="_blank" rel="noopener">MPO secteur 29</a>; limites des sous-secteurs tirées de la couche MPO PFMA Subareas 1:50 000; niveaux d'eau du <a href="https://wateroffice.ec.gc.ca/index_f.html" target="_blank" rel="noopener">Bureau d'information sur l'eau de l'ECCC</a>. Les limites des tronçons de rivière sur la carte sont approximatives; la description exacte figure dans la fenêtre de chaque eau. Les règles changent par avis de pêche (fishery notices) : vérifiez la source avant de partir. Données cartographiques © contributeurs d'OpenStreetMap (ODbL).`,
+        <li>La carte se met à jour chaque jour à partir des pages du MPO. Si le MPO change quelque chose d'inhabituel, la mise à jour s'arrête et la page affiche un avertissement.</li></ul>
+      <h3>Steelhead : eaux douces de la Région 2</h3><ul>
+        <li>Remettez à l'eau tout steelhead sauvage (avec nageoire adipeuse). Seul le steelhead d'écloserie peut être gardé.</li>
+        <li>Quota quotidien : au plus 2 steelheads d'écloserie de plus de 50 cm; en cours d'eau, seulement des poissons d'écloserie. Le quota de possession est de 2 quotas quotidiens.</li>
+        <li>Quota annuel : 10 steelheads par année de permis pour toute la C.-B.</li>
+        <li>Quand vous avez gardé votre quota quotidien de steelhead d'écloserie dans une eau, cessez d'y pêcher pour le reste de la journée.</li>
+        <li>Pour pêcher le steelhead, votre permis de base doit porter le timbre Conservation Surcharge Stamp (Steelhead).</li>
+        <li>Un seul hameçon sans ardillon dans tous les cours d'eau de la Région 2, toute l'année. Poisson mort comme appât seulement pour l'esturgeon.</li>
+        <li>Source : <a href="${SH.source.url}" target="_blank" rel="noopener">BC Freshwater Fishing Regulations Synopsis 2025–2027, Région 2</a>. La carte reprend ces règles à la main. Changements en cours de saison : <a href="${SH.source.inSeason}" target="_blank" rel="noopener">gov.bc.ca</a>. La carte ne montre pas les règles du steelhead en eaux à marée.</li></ul>`,
+    foot: `Sources : <a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/fresh-douce/region2-fra.html" target="_blank" rel="noopener">MPO Région 2</a>, <a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/tidal-maree/a-s28-fra.html" target="_blank" rel="noopener">MPO secteur 28</a>, <a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/tidal-maree/a-s29-fra.html" target="_blank" rel="noopener">MPO secteur 29</a>; limites des sous-secteurs tirées de la couche MPO PFMA Subareas 1:50 000; steelhead : <a href="${SH.source.url}" target="_blank" rel="noopener">BC Freshwater Fishing Regulations Synopsis</a>; niveaux d'eau du <a href="https://wateroffice.ec.gc.ca/index_f.html" target="_blank" rel="noopener">Bureau d'information sur l'eau de l'ECCC</a>. Les limites des tronçons de rivière sur la carte sont approximatives; la description exacte figure dans la fenêtre de chaque eau. Les règles changent par avis de pêche (fishery notices) : vérifiez la source avant de partir. Données cartographiques © contributeurs d'OpenStreetMap (ODbL).`,
   },
 };
 const t = (k, ...a) => { const v = I18N[LANG][k]; return typeof v === 'function' ? v(...a) : v; };
@@ -759,8 +810,9 @@ const SPECIES = [
   {id:'chum',    uk:'Кета',    en:'Chum',    fr:'Kéta'},
   {id:'pink',    uk:'Горбуша', en:'Pink',    fr:'Rose'},
   {id:'sockeye', uk:'Нерка',   en:'Sockeye', fr:'Rouge'},
+  {id:'steelhead', uk:'Стілхед', en:'Steelhead', fr:'Steelhead'},
 ];
-const SP_IDS = ['chinook','coho','chum','pink','sockeye'];
+const SP_IDS = ['chinook','coho','chum','pink','sockeye'];       // salmon: 'All open' counts these, not steelhead
 const spById = id => SPECIES.find(s => s.id === id);
 // Ukrainian and French UI show the English DFO name next to their own (unless French uses the same word).
 const withEn = id => LANG !== 'en' && spById(id)[LANG] !== spById(id).en;
@@ -769,9 +821,9 @@ const spName = id => id === 'all' ? {uk:'Усі види (all salmon)', en:'All 
 const spLow = id => LANG === 'en' ? spById(id).en
   : withEn(id) ? `${spById(id)[LANG].toLowerCase()} (${spById(id).en})` : spById(id)[LANG].toLowerCase();
 const SP_ACC = {
-  uk: {all:'Лосося (salmon)', chinook:'Чавичу (Chinook)', coho:'Кижуча (Coho)', chum:'Кету (Chum)', pink:'Горбушу (Pink)', sockeye:'Нерку (Sockeye)'},
-  en: {all:'Salmon', chinook:'Chinook', coho:'Coho', chum:'Chum', pink:'Pink', sockeye:'Sockeye'},
-  fr: {all:'Saumon', chinook:'Quinnat (Chinook)', coho:'Coho', chum:'Kéta (Chum)', pink:'Rose (Pink)', sockeye:'Rouge (Sockeye)'},
+  uk: {all:'Лосося (salmon)', chinook:'Чавичу (Chinook)', coho:'Кижуча (Coho)', chum:'Кету (Chum)', pink:'Горбушу (Pink)', sockeye:'Нерку (Sockeye)', steelhead:'Заводського стілхеда (Steelhead)'},
+  en: {all:'Salmon', chinook:'Chinook', coho:'Coho', chum:'Chum', pink:'Pink', sockeye:'Sockeye', steelhead:'Hatchery steelhead'},
+  fr: {all:'Saumon', chinook:'Quinnat (Chinook)', coho:'Coho', chum:'Kéta (Chum)', pink:'Rose (Pink)', sockeye:'Rouge (Sockeye)', steelhead:'Steelhead d\'écloserie'},
 };
 
 // Identification card. Images come from build/species/<id>-<phase>.webp (see fetch_species.py).
@@ -841,6 +893,22 @@ const SPECIES_MARKS = {
     B('На нересті: <b>яскраво-червоне тіло й зелена голова</b>.', 'Spawning: <b>bright red body and green head</b>.',
       'En frai : <b>corps rouge vif et tête verte</b>.'),
   ],
+  // Steelhead marks are general identification keys; the hatchery mark is the one that the Synopsis quota uses.
+  steelhead: [
+    B('Заводська риба: <b>немає жирового плавця</b>, на його місці загоєний шрам. Її можна взяти. Рибу з жировим плавцем (дику) відпустіть.',
+      'Hatchery fish: <b>no adipose fin</b>, a healed scar in its place. You can retain it. Release a fish with an adipose fin (wild).',
+      'Poisson d\'écloserie : <b>pas de nageoire adipeuse</b>, une cicatrice guérie à sa place. Vous pouvez le garder. Remettez à l\'eau un poisson avec nageoire adipeuse (sauvage).'),
+    B('Дрібні чорні плями на спині й на <b>усьому хвості</b>; на хвості вони йдуть рядами.', 'Small black spots on the back and over the <b>whole tail</b>; on the tail they are in rows.',
+      'Petites taches noires sur le dos et sur <b>toute la queue</b>; sur la queue, elles forment des rangées.'),
+    B('<b>Білий рот і білі ясна.</b>', '<b>White mouth and white gums.</b>', '<b>Bouche blanche et gencives blanches.</b>'),
+    B('Хвіст майже прямий, з малою виїмкою.', 'Square tail with only a shallow fork.', 'Queue presque droite, à peine fourchue.'),
+    B('У річці вздовж боку є рожева або червона смуга; на нересті вона яскравіша.', 'In the river, a pink to red band runs along the side; it is brighter at spawning.',
+      'En rivière, une bande rose à rouge court le long du flanc; elle est plus vive en frai.'),
+    B('В анальному плавці 12 або менше променів; у лосося — 13 або більше.', 'The anal fin has 12 rays or fewer; salmon have 13 or more.',
+      'La nageoire anale a 12 rayons ou moins; les saumons en ont 13 ou plus.'),
+    B('Кижуч (Coho) схожий, але в нього темний рот, а плями лише на верхній лопаті хвоста.', 'Coho looks similar, but has a dark mouth and spots on the upper tail lobe only.',
+      'Le coho lui ressemble, mais il a la bouche foncée et des taches seulement sur le lobe supérieur de la queue.'),
+  ],
 };
 
 const DISTRICTS = {
@@ -858,6 +926,18 @@ const DISTRICTS = {
 const RULES = JSON.parse(document.getElementById('data-rules').textContent);
 const STATUS = JSON.parse(document.getElementById('data-status').textContent);
 const WATERS = RULES.waters;
+// Steelhead rows (sp 'steelhead') go next to the salmon rows of each fresh water. A row for a part of the water ('where')
+// gets a section of its own ('sh<n>'), so the popup shows it under that part and the map colour ignores it.
+WATERS.forEach(w => {
+  const sh = SH.waters[w.id];
+  if (!sh) return;
+  sh.rules.forEach(({where, ...r}, i) => {
+    if (!where) return w.rules.push(r);
+    w.secs = {...w.secs, ['sh' + i]: where};
+    w.rules.push({...r, sec: 'sh' + i});
+  });
+  w.notes = [...w.notes || [], ...sh.notes];
+});
 const lim = v => tx(v);
 
 const DISTRICT_LABELS = [
@@ -869,11 +949,14 @@ const DISTRICT_LABELS = [
 const isActive = (r, md) => r.from <= r.to ? (md >= r.from && md <= r.to) : (md >= r.from || md <= r.to);
 const isYear = r => r.from === '04-01' && r.to === '03-31';
 const fmtRange = (r, asOf) => isYear(r) ? t(asOf ? 'now' : 'yearRound') : `${fmt(r.from)} – ${fmt(r.to)}`;
-const RETAIN = new Set(['both', ...SP_IDS]);
+const RETAIN = new Set(['both', ...SP_IDS, 'steelhead']);
 
+// Salmon rows (sp 'all' is all salmon) and steelhead rows never apply to each other.
+const forSel = (r, sel) => (r.sp === 'steelhead') === (sel === 'steelhead');
 function speciesStatus(w, sp, md) {
-  if (w.rules.some(r => r.sp === 'all' && r.type === 'closed' && !r.sec && isActive(r, md))) return {st:'closed'};
+  if (sp !== 'steelhead' && w.rules.some(r => r.sp === 'all' && r.type === 'closed' && !r.sec && isActive(r, md))) return {st:'closed'};
   const act = w.rules.filter(r => r.sp === sp && isActive(r, md));
+  if (act.some(r => r.type === 'closed' && !r.sec)) return {st:'closed'};   // a species closure of the whole water
   const ret = act.find(r => r.type === 'retain');
   if (ret) return {st:'retain', rule:ret};
   const rel = act.find(r => r.type === 'release');
@@ -881,20 +964,21 @@ function speciesStatus(w, sp, md) {
   return {st:'closed'};
 }
 
-function closedText(w, md) {
-  const c = w.rules.find(r => r.type === 'closed' && !r.sec && isActive(r, md));
+function closedText(w, md, sel) {
+  const c = w.rules.find(r => r.type === 'closed' && !r.sec && isActive(r, md) && forSel(r, sel));
   return c ? lim(c.lim) : t('closedOnDate');
 }
 
 // Returns {cat, text}: cat drives color; text is the short line for the list.
 function evaluate(w, sel, md) {
+  if (sel === 'steelhead' && w.tidal) return {cat:'nodata', text: t('shTidal')};
   if (w.closure) {
     const r = w.rules[0];
     return isActive(r, md)
       ? {cat:'fraser', text: lim(r.lim) + (isYear(r) ? '' : t('closureOn', fmtRange(r)))}
       : {cat:'inactive', text: t('closureOff', fmtRange(r))};
   }
-  const full = !w.tidal && w.rules.find(r => r.sp === 'all' && r.type === 'closed' && !r.sec && isActive(r, md));
+  const full = !w.tidal && sel !== 'steelhead' && w.rules.find(r => r.sp === 'all' && r.type === 'closed' && !r.sec && isActive(r, md));
   if (full) return {cat:'fraser', text: lim(full.lim) + (isYear(full) ? '' : t('closureOn', fmtRange(full)))};
   if (sel === 'all') {
     const st = Object.fromEntries(SP_IDS.map(s => [s, speciesStatus(w, s, md)]));
@@ -904,7 +988,7 @@ function evaluate(w, sel, md) {
       : st.chinook.st === 'retain' ? 'chinook' : st.coho.st === 'retain' ? 'coho'
       : ret.length ? ret[0] : rel.length ? 'release' : 'closed';
     let text;
-    if (!ret.length && !rel.length) text = closedText(w, md);
+    if (!ret.length && !rel.length) text = closedText(w, md, sel);
     else if (ret.length <= 2) text = [...ret.map(s => `${spName(s)}: ${lim(st[s].rule.lim)}`), ...rel.map(s => `${spName(s)}: ${t('releaseShort')}`)].join(' · ');
     else text = t('canKeep') + ret.map(spLow).join(', ') + (rel.length ? ` · ${rel.map(spLow).join(', ')}${t('releaseSuffix')}` : '');
     return {cat, text};
@@ -912,13 +996,15 @@ function evaluate(w, sel, md) {
   const s = speciesStatus(w, sel, md);
   if (s.st === 'retain') return {cat: sel, text: lim(s.rule.lim)};
   if (s.st === 'release') return {cat:'release', text: t('releaseOnly')};
-  return {cat:'closed', text: closedText(w, md)};
+  return {cat:'closed', text: closedText(w, md, sel)};
 }
 
 // ---------- theme-aware colors ----------
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+// 'nodata': a tidal water in the steelhead view (the map has no steelhead rules for tidal waters).
 const CAT_VAR = {chinook:'--c-chinook', coho:'--c-coho', both:'--c-both', chum:'--c-chum', pink:'--c-pink', sockeye:'--c-sockeye',
-                 release:'--c-release', closed:'--c-closed', inactive:'--c-closed', fraser:'--c-fraser', other:'--c-closed'};
+                 steelhead:'--c-steelhead', release:'--c-release', closed:'--c-closed', inactive:'--c-closed', fraser:'--c-fraser',
+                 other:'--c-closed', nodata:'--c-closed'};
 const catColor = cat => css(CAT_VAR[cat]);
 
 // ---------- map and panes ----------
@@ -1035,7 +1121,7 @@ function styleWater(w, cat) {
   rowOf[w.id] = rowKey(cat);
   if (!w.tidal) return styleLine(w, L_, cat);
   const color = catColor(cat), closed = cat === 'closed' || cat === 'inactive';
-  if (cat === 'other') {
+  if (cat === 'other' || cat === 'nodata') {
     L_.poly.setStyle({color, weight: 1, opacity: .35, dashArray: '2 4', fillColor: color, fillOpacity: 0});
     return;
   }
@@ -1115,7 +1201,9 @@ function openPopup(w, latlng, sub) {
     const common = w.rules.filter(r => !r.sec);
     if (common.length) body = rulesTable(common, md) + body;
   } else body = rulesTable(w.rules, md, w.asOf);
-  const notes = [...(w.notes || []), ...((w.subNotes && sub && w.subNotes[sub]) || [])].map(n => `<p class="note">${esc(tx(n))}</p>`).join('');
+  const notes = [...(w.notes || []), ...((w.subNotes && sub && w.subNotes[sub]) || [])].map(n => `<p class="note">${esc(tx(n))}</p>`).join('')
+    + (state.sp === 'steelhead' ? `<p class="note">${esc(w.tidal ? t('shTidalNote') : t('shSource', fmtFull(SH.source.checked)))}</p>` : '')
+    + (state.sp === 'steelhead' && !w.tidal && SH.watch?.pending ? `<p class="banner">${esc(t('shPending'))}</p>` : '');
   const tag = w.tidal ? `<span class="tag">${w.geom === 'mouth' ? t('partOf293') : esc(t('subarea', sub))}</span>` : '';
   const asOf = w.asOf ? `<p class="note">${esc(t('asOf', fmtFull(w.asOf)))}</p>` : '';
   const ll = latlng || anchorPoint(w);
@@ -1188,7 +1276,8 @@ function renderSpCard() {
       <figcaption>${esc(t(ph === 'ocean' ? 'phaseOcean' : 'phaseSpawn'))}</figcaption></figure>` : '';
   $('spcard-body').innerHTML = fig('ocean') + fig('spawn')
     + `<ul>${SPECIES_MARKS[sp].map(m => `<li>${tx(m)}</li>`).join('')}</ul>`
-    + `<p class="note">${esc(t('spCardNote'))}</p><p class="note">${esc(t('spCredit'))}</p>`;
+    + (sp === 'steelhead' ? `<p class="note">${esc(t('shCardNote'))}</p>`
+      : `<p class="note">${esc(t('spCardNote'))}</p><p class="note">${esc(t('spCredit'))}</p>`);
 }
 $('spcard').open = store.get('spcard') !== '0';
 $('spcard').addEventListener('toggle', () => store.set('spcard', $('spcard').open ? '1' : '0'));
@@ -1228,7 +1317,8 @@ function legend() {
     ? [['both', t('legendBoth')], ['chinook', t('legendChinook')], ['coho', t('legendCoho')],
        ...['chum', 'pink', 'sockeye'].filter(s => used.has(s) || hiddenRows.has(s)).map(s => [s, t('legendKeep', spName(s))])]
     : [[state.sp, t('legendKeep', spName(state.sp))]];
-  rows.push(['release', t('legendRelease'), 'dash'], ['closed', t('legendClosed'), 'thin'], ['fraser', t('legendFraser'), 'dash']);
+  rows.push(['release', t('legendRelease'), 'dash'], ['closed', t('legendClosed'), 'thin'],
+    state.sp === 'steelhead' ? ['nodata', t('legendNoData'), 'dot2'] : ['fraser', t('legendFraser'), 'dash']);
   if (state.lic !== 'all') rows.push(['other', t('legendOther'), 'dot2']);
   const row = (key, sw, text) => `<button type="button" class="row" data-row="${key}" aria-pressed="${!hiddenRows.has(key)}"><span class="ic">${sw}</span><span class="tx">${esc(text)}</span></button>`;
   $('legend-title').textContent = t('legendTitle');
@@ -1733,21 +1823,26 @@ function render() {
   const fo = fresh.filter(r => RETAIN.has(r.cat)).length;
   const to = nSubs(tidal.filter(r => RETAIN.has(r.cat)));
   const rel = fresh.filter(r => r.cat === 'release').length + nSubs(tidal.filter(r => r.cat === 'release'));
-  const acc = SP_ACC[LANG][sp];
-  $('summary').innerHTML = lic === 'fresh' ? t('summaryFresh', acc, fo, fresh.length, fmt(md), rel)
+  const acc = SP_ACC[LANG][sp], sh = sp === 'steelhead';
+  // Steelhead: fresh waters only, because the map has no steelhead rules for tidal waters.
+  $('summary').innerHTML = sh ? (lic === 'tidal' ? esc(t('shTidalOnly')) : t('summaryFresh', acc, fo, fresh.length, fmt(md), rel))
+    : lic === 'fresh' ? t('summaryFresh', acc, fo, fresh.length, fmt(md), rel)
     : lic === 'tidal' ? t('summaryTidal', acc, to, nSubs(tidal), fmt(md), rel)
     : t('summary', acc, fo, fresh.length, to, nSubs(tidal), fmt(md), rel);
-  const none = fo + to === 0;
-  $('banner').hidden = !none;
-  if (none) $('banner').textContent = t('banner', spName(sp), fmt(md), rel, lic !== 'tidal');
+  const none = fo + to === 0 && !(sh && lic === 'tidal');
+  const old = sh && todayISO() > SH.source.validTo;     // the Synopsis has ended: its rules can be out of date
+  const pend = sh && !!SH.watch?.pending;               // build/watch_steelhead.py found a change that nobody reviewed yet
+  $('banner').hidden = !none && !old && !pend;
+  $('banner').textContent = pend ? t('shPending') : old ? t('shOld', fmtFull(SH.source.validTo))
+    : none ? t('banner', spName(sp), fmt(md), rel, lic !== 'tidal' && !sh) : '';
 
-  const ORDER = {both:0, chinook:0, coho:0, chum:0, pink:0, sockeye:0, release:1, inactive:2, closed:2, fraser:3};
+  const ORDER = {both:0, chinook:0, coho:0, chum:0, pink:0, sockeye:0, steelhead:0, release:1, inactive:2, closed:2, nodata:2, fraser:3};
   $('groups').innerHTML = Object.entries(DISTRICTS).map(([d, title]) => {
     const items = res.filter(r => r.w.d === d)
       .sort((a, b) => (ORDER[a.cat] - ORDER[b.cat]) || tx(a.w.name).localeCompare(tx(b.w.name)));
     if (!items.length) return '';                       // a district outside the viewer's licence
     return `<section class="group">${fold('grp-' + d, `<h2>${esc(tx(title))}</h2>`, `<ul>${items.map(({w, cat, text}) => {
-      const off = cat === 'closed' || cat === 'inactive';
+      const off = cat === 'closed' || cat === 'inactive' || cat === 'nodata';
       return `<li><button type="button" class="item ${off ? 'is-off' : ''}" data-id="${w.id}">
         <span class="dot ${off ? 'off' : ''} ${w.tidal ? 'sq' : ''}" style="--c:var(${CAT_VAR[cat]})"></span>
         <span class="nm">${esc(tx(w.name))}${w.subsLabel ? ` <small>${esc(tx(w.subsLabel))}</small>` : ''}</span><span class="lim">${esc(text)}</span></button></li>`;

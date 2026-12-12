@@ -11,7 +11,11 @@ name: Update DFO rules and deploy
 #      When the data changed, build/reports.json is committed: git history is the daily snapshot.
 #   4. build/fetch_hydro.py gets the water level of the last 14 days at the ECCC gauges of the map rivers.
 #      A failed gauge is a warning and keeps its previous data; build/hydro.json is committed with step 3.
-#   5. index.html is assembled with the check time and published to GitHub Pages.
+#   5. build/watch_steelhead.py compares the gov.bc.ca in-season changes and the Region 2 PDF with the reviewed
+#      baseline in build/manual/steelhead.json. A change opens an issue and the page shows a warning in the steelhead view.
+#      A source that the script cannot read also opens an issue, and the steelhead-watch job fails, so the run is red.
+#      The deploy does not wait for it: the salmon rules stay up to date.
+#   6. index.html is assembled with the check time and published to GitHub Pages.
 #      Before the publish, build/smoke.py opens the page in headless Chrome. When the page script fails at the start,
 #      the job stops and the live page stays at the last good version.
 on:
@@ -35,6 +39,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      steelhead: ${{ steps.steelhead.outcome }}
     steps:
       - uses: actions/checkout@v7
 
@@ -85,6 +91,29 @@ jobs:
           git commit -m "Running-now data $(date -u +%F)"
           git pull --rebase --quiet && git push || echo "::warning::running-now snapshot not pushed; the next run retries"
 
+      # Exit code 1: a source was read but not understood. The step does not stop the deploy; the steelhead-watch job fails.
+      - id: steelhead
+        name: Check the steelhead sources (gov.bc.ca in-season changes, Region 2 PDF)
+        working-directory: build
+        continue-on-error: true
+        run: python3 watch_steelhead.py
+
+      # One issue per problem: the title ends with a fingerprint of the change, and an open issue with that title is not repeated.
+      - if: steps.steelhead.outputs.issue == 'true'
+        name: Open an issue (steelhead source changed or not readable)
+        working-directory: build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create steelhead-update --color 0B7F8C --description "Steelhead rules need a manual check" --force
+          title="$(head -n 1 out/steelhead_issue.md)"
+          if gh issue list --label steelhead-update --state open --limit 100 --json title --jq '.[].title' | grep -qxF "$title"; then
+            echo "The issue is already open: $title"
+          else
+            tail -n +2 out/steelhead_issue.md > body.md
+            gh issue create --title "$title" --body-file body.md --label steelhead-update
+          fi
+
       - name: Assemble the page
         working-directory: build
         env:
@@ -101,6 +130,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+
+  # Makes the run red when the steelhead sources could not be read (see the build job log and the steelhead-update issue).
+  steelhead-watch:
+    needs: build
+    if: needs.build.outputs.steelhead == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::build/watch_steelhead.py could not read a gov.bc.ca source of the steelhead rules. See the build job log and the steelhead-update issue."
+          exit 1
 
   deploy:
     needs: build

@@ -1,7 +1,8 @@
-"""Inline Leaflet CSS, geo.json, rules.json, status.json, species/*.webp, reports.json and hydro.json into template.html.
+"""Inline Leaflet CSS, geo.json, rules.json, status.json, manual/steelhead.json, species/*.webp, reports.json and hydro.json into template.html.
 
 CHECKED_AT (ISO time of the last successful DFO check) is taken from the environment when set.
 reports.json (from fetch_reports.py) is optional: without it the page hides the "running now" panel.
+out/steelhead_watch.json (from watch_steelhead.py) is optional: with a change in it, the steelhead view shows a warning.
 hydro.json (from fetch_hydro.py) is optional: without it the page shows no water levels.
 
 Writes:
@@ -9,6 +10,8 @@ Writes:
   out/artifact.html    body-only variant for the claude.ai artifact host, which adds its own <html>/<head>
 """
 import base64, glob, json, os
+
+from steelhead import load as load_steelhead
 
 t =open("template.html", encoding="utf-8").read()
 css = open("leaflet.css", encoding="utf-8").read()
@@ -25,9 +28,15 @@ reports = open("reports.json", encoding="utf-8").read() if os.path.exists("repor
 reports = reports.replace("<", "\\u003c")
 hydro = open("hydro.json", encoding="utf-8").read() if os.path.exists("hydro.json") else "{}"
 hydro = hydro.replace("<", "\\u003c")    # station names come from ECCC: same escape as the reports
+# Hand-kept steelhead rules, checked against rules.json; a wrong file stops the build.
+steelhead = load_steelhead()
+if os.path.exists("out/steelhead_watch.json"):
+    w = json.load(open("out/steelhead_watch.json", encoding="utf-8"))
+    steelhead["watch"] = {"pending": bool(w["new"] or w["gone"] or w["pdf"]), "checkedAt": w["checkedAt"]}
+steelhead = json.dumps(steelhead, ensure_ascii=False).replace("</", r"<\/")
 # Reports go in last, so a title that contains "__GEO__" or "__RULES__" stays plain text.
 body = (t.replace("/*__LEAFLET_CSS__*/", css).replace("__GEO__", geo)
-        .replace("__RULES__", rules).replace("__STATUS__", status).replace("__SPECIES__", species)
+        .replace("__RULES__", rules).replace("__STEELHEAD__", steelhead).replace("__STATUS__", status).replace("__SPECIES__", species)
         .replace("__HYDRO__", hydro).replace("__REPORTS__", reports))
 
 os.makedirs("out", exist_ok=True)

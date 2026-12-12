@@ -2,7 +2,7 @@
 
 **English** · [Українська](README.uk.md)
 
-An interactive map of where you can fish for Pacific salmon in the BC Lower Mainland, by species and date.
+An interactive map of where you can fish for Pacific salmon in the BC Lower Mainland, by species and date. It also shows the steelhead rules of the fresh waters.
 The page is in English, French and Ukrainian.
 
 **Live map:** https://volkotyk.github.io/bc-salmon-map/ · English [`#en`](https://volkotyk.github.io/bc-salmon-map/#en) · Français [`#fr`](https://volkotyk.github.io/bc-salmon-map/#fr) · Українська [`#uk`](https://volkotyk.github.io/bc-salmon-map/#uk)
@@ -43,6 +43,7 @@ The screenshots show the built-in outline map; the live site draws the same laye
 | Layer | Content | Source |
 |---|---|---|
 | Rivers and lakes (lines) | 23 waters of DFO **Region 2 – Lower Mainland** with salmon openings, limits, gear rules, sections | DFO freshwater salmon table |
+| Steelhead (the same lines) | Steelhead quota, catch-and-release waters, closures and gear rules of the same 23 fresh waters. The map has no steelhead rules for tidal waters | [BC Freshwater Fishing Regulations Synopsis 2025–2027, Region 2](https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/freshwater-fishing/region_2_lower_mainland.pdf), kept by hand |
 | Tidal subareas (shaded) | All 31 subareas of DFO **Areas 28 and 29**: Howe Sound, Burrard Inlet, Strait of Georgia, tidal Fraser | DFO tidal pages + DFO PFMA subarea boundaries |
 | Seasonal closure | Mouth of the Fraser River salmon closure (Aug 1 – Sep 30), drawn from the DFO coordinates | DFO Area 29 page |
 | Running now (panel) | Daily catch of the Fraser test fisheries: Albion for Chinook, Chum and Coho, Whonnock and Qualark for Sockeye (and Pink in pink years). Each row: last sample, 7-day total, trend, 28-day bar strip. The newest tackle shop reports with the species and map waters they name; a water button flies the map to that water | [DFO Albion test fishery](https://www.pac.dfo-mpo.gc.ca/fm-gp/fraser/albion-eng.html), [PSC test fishing results](https://www.psc.org/publications/fraser-panel-in-season-information/test-fishing-results/) (PDF tables), [Pacific Angler Friday Fishing Report](https://www.pacificangler.ca/blogs/learn), [Fred's Custom Tackle fishing reports](https://fredscustomtackle.com/pages/fishing-reports); Instagram and TikTok hashtags and the public Facebook group *Vedder River Chilliwack Fishing Report* through [Apify](https://apify.com/) scrapers |
@@ -51,7 +52,8 @@ The screenshots show the built-in outline map; the live site draws the same laye
 
 Features:
 
-- Filter by species: Chinook, Coho, Chum, Pink, Sockeye (French and Ukrainian names show the English DFO name next to them when it differs).
+- Filter by species: Chinook, Coho, Chum, Pink, Sockeye, Steelhead (French and Ukrainian names show the English DFO name next to them when it differs). *All open* counts the five salmon species only.
+- Steelhead: the fresh waters are coloured by the hatchery steelhead quota, catch-and-release and closures on the selected date. A rule for a part of a river (for example *Tamihi Rapids Bridge to Vedder Crossing Bridge*) shows in the popup under that part; the line keeps the colour of the open parts. Tidal subareas stay as faint outlines, because the map has no steelhead rules for tidal waters.
 - Species identification card: pick a species to see drawings of the sea phase and the spawning phase, plus the key marks (gums, tail spots, colours).
 - Pick a date: the map and list show the rules in force on that day, including ranges that cross New Year.
 - Licence switch: *Both*, *Freshwater* (BC Freshwater Fishing Licence) or *Tidal* (BC Tidal Waters Sport Fishing Licence). With one licence, the list and the summary show only the waters it covers; the other waters stay on the map as faint outlines, and their popup names the licence they need. The choice is remembered.
@@ -93,6 +95,9 @@ build/
   fetch_hydro.py        ECCC real-time water level, last 14 days, hourly -> hydro.json (a failed gauge keeps its previous data)
   hydro.json            water level data (generated; committed with reports.json)
   manual/reports.csv    reports added by hand (see "Add data by hand")
+  manual/steelhead.json steelhead rules, kept by hand from the provincial Synopsis (see "Steelhead rules")
+  steelhead.py          checks manual/steelhead.json against rules.json; assemble.py stops on a wrong file
+  watch_steelhead.py    daily: compares the gov.bc.ca in-season changes and the Region 2 PDF with the reviewed baseline
   manual/testfish.csv   test-fishery or count rows added by hand
   smoke.py              opens index.html in headless Chrome; CI does not publish a page that fails at the start
   *.py                  geometry fetch + build scripts, assemble.py
@@ -116,6 +121,33 @@ a count table from another site. The column rules are in the comment lines at th
 
 A report shows for 21 days, a count row for 28 days, as the automatic data do. The rows stay in the CSV and in git history.
 Rows for Albion, Whonnock and Qualark are refused, because those sites are collected automatically in other effort units.
+
+## Steelhead rules
+
+Steelhead in fresh water is a provincial fishery, not a DFO one, so `dfo/update.py` does not read it.
+The rules come from the [BC Freshwater Fishing Regulations Synopsis 2025–2027, Region 2](https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/freshwater-fishing/region_2_lower_mainland.pdf) (pages 21–26)
+and stay in `build/manual/steelhead.json`, kept by hand:
+
+- `regional` is the Region 2 quota (2 hatchery steelhead over 50 cm a day, release wild steelhead). Every fresh water gets it, except a water with `"regional": false`.
+- `waters` has the exceptions of the Synopsis table: closures, catch-and-release, bait bans, night closures. A rule with `where` is for a part of the water.
+- `source.validTo` is the end of the Synopsis (2027-03-31). After that day the page shows a warning in the steelhead view, and the build prints a warning.
+
+To change a rule: edit the file, set `source.checked` to the day of the check, run `cd build && python steelhead.py && python run_all.py --page`.
+A wrong file (an unknown water, a bad date, a missing translation) stops the build with the reasons.
+
+**Daily check.** `build/watch_steelhead.py` runs in the deploy workflow. It does not change the rules; it compares two sources with `watch`, the reviewed state in the same file:
+
+| Source | Check | Cost |
+|---|---|---|
+| [In-season changes](https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/fishing/fishing-regulations), tables *Provincial level* and *Region 2* | The rows (water, change, effective date) against `watch.inSeason` | One HTML page |
+| Region 2 PDF | `Last-Modified` of a HEAD request; only when it differs, a download and SHA-256 against `watch.pdf` | One HEAD request; ~0.7 MB on a change |
+
+- **A change** (a new or a removed row, a new PDF): the workflow opens an issue labelled `steelhead-update` with the rows, and the page shows a warning in the steelhead view.
+  Review the change, update the rules if it concerns a water of the map, then replace `watch` with the output of `cd build && python watch_steelhead.py --baseline`, set `source.checked`, push, and close the issue.
+- **A source that the script cannot read** (a table or its header is missing, a row has not 3 cells, HTTP 4xx, the PDF has no `Last-Modified`): the workflow opens an issue, and the `steelhead-watch` job fails, so the run is red. The deploy does not wait for that job, so the salmon rules still update.
+- **A source that does not answer** (timeout, HTTP 429 or 5xx): a warning only; the next run checks again.
+- One issue per problem: the issue title ends with a fingerprint of the change, and the workflow does not open a second issue with an open title.
+- Test without the network: `python watch_steelhead.py --page saved-page.html` (the PDF is not checked then).
 
 Python standard library only for everything that runs in GitHub Actions; `build/requirements.txt` is only for rebuilding the geometry.
 
@@ -209,6 +241,7 @@ Free static hosts that work the same way: GitHub Pages, Cloudflare Pages, Netlif
 
 The C4 diagrams in [docs/architecture.md](docs/architecture.md) show which data come in automatically and which by hand.
 
+- BC Freshwater Fishing Regulations Synopsis 2025–2027, Region 2 – Lower Mainland (steelhead): https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/freshwater-fishing/region_2_lower_mainland.pdf (checked 2026-12-12)
 - DFO, Region 2 – Lower Mainland freshwater salmon: https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/fresh-douce/region2-eng.html (as of 2026-09-16)
 - DFO, Area 28 tidal: https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/tidal-maree/a-s28-eng.html (as of 2026-09-01)
 - DFO, Area 29 tidal: https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/tidal-maree/a-s29-eng.html (as of 2026-09-05)
