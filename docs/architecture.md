@@ -17,7 +17,6 @@ C4Context
     System_Ext(psc, "PSC", "Whonnock and Qualark test-fishery PDFs")
     System_Ext(eccc, "ECCC", "Real-time hydrometric OGC API, 12 gauges")
     System_Ext(pa, "Tackle shops", "Pacific Angler and Fred's Custom Tackle fishing report Atom feeds")
-    System_Ext(reddit, "Reddit", "r/fishingBC and r/chilliwack RSS feeds")
     System_Ext(ig, "Instagram", "Hashtag posts, Apify scraper, first daily run")
     System_Ext(fb, "Facebook", "Vedder River Chilliwack Fishing Report group, Apify scraper")
     System_Ext(tt, "TikTok", "Hashtag videos, Apify scraper, first daily run")
@@ -39,7 +38,6 @@ C4Context
   Rel(psc, map, "auto: sockeye, pink catch")
   Rel(eccc, map, "auto: water level")
   Rel(pa, map, "auto: report links")
-  Rel(reddit, map, "auto: filtered posts")
   Rel(ig, map, "auto: filtered posts")
   Rel(fb, map, "auto: filtered posts")
   Rel(tt, map, "auto: filtered posts")
@@ -61,7 +59,6 @@ C4Context
   UpdateElementStyle(psc, $bgColor="#0F6E56", $borderColor="#085041")
   UpdateElementStyle(eccc, $bgColor="#0F6E56", $borderColor="#085041")
   UpdateElementStyle(pa, $bgColor="#0F6E56", $borderColor="#085041")
-  UpdateElementStyle(reddit, $bgColor="#0F6E56", $borderColor="#085041")
   UpdateElementStyle(ig, $bgColor="#0F6E56", $borderColor="#085041")
   UpdateElementStyle(fb, $bgColor="#0F6E56", $borderColor="#085041")
   UpdateElementStyle(tt, $bgColor="#0F6E56", $borderColor="#085041")
@@ -76,7 +73,7 @@ C4Container
   title Scripts and files that carry the data
 
   Boundary(ext, "External") {
-    System_Ext(sources, "Automatic sources", "DFO, PSC, ECCC, Pacific Angler, Fred's Custom Tackle, Reddit, Apify (Instagram, TikTok, Facebook)")
+    System_Ext(sources, "Automatic sources", "DFO, PSC, ECCC, Pacific Angler, Fred's Custom Tackle, Apify (Instagram, TikTok, Facebook)")
     System_Ext(pages, "GitHub Pages", "Serves index.html")
   }
 
@@ -101,7 +98,7 @@ C4Container
   }
 
   Rel(sources, update, "auto: DFO pages")
-  Rel(sources, fetchrep, "auto: FOS, PSC, Atom, RSS, Apify API")
+  Rel(sources, fetchrep, "auto: FOS, PSC, Atom, Apify API")
   Rel(sources, fetchhyd, "auto: OGC API")
   Rel(assemble, pages, "auto: deploy index.html")
 
@@ -138,7 +135,6 @@ Colours: green is automatic, amber is manual. The boundary names and the labels 
 ## Notes
 
 - **Instagram, Facebook and TikTok** come through Apify scrapers, only on the first daily run and only with the `APIFY_TOKEN` secret (see "Social posts through Apify" in the [README](../README.md#social-posts-through-apify)). Each run has a cost cap. Without the secret, the posts of the previous snapshot stay and leave the page after 21 days, and the page gives no warning. A person adds a post that the filter skips to `build/manual/reports.csv`.
-- **Reddit** is automatic, but the filter keeps only posts that name a map water, salmon and a catch word, and are not questions. A person can add a post that the filter skips to `reports.csv`.
 - **DFO** is automatic while the parser understands the pages. When the safety check blocks an update, the workflow opens an issue labelled `dfo-update`, and a person fixes `dfo/catalog.py`.
 - **`build/manual/testfish.csv`** has only its header now.
 - **Geometry and species images** come from scripts that a person runs locally (`python run_all.py`, `python fetch_species.py <pdf>`). The workflow does not run them; it uses the committed `geo.json` and `species/*.webp`.
