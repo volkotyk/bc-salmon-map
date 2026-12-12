@@ -1,0 +1,125 @@
+{
+  "_doc": [
+    "Steelhead rules for the fresh waters of the map, kept by hand. build/steelhead.py checks this file; assemble.py puts it into the page.",
+    "Source: BC Freshwater Fishing Regulations Synopsis 2025-2027, Region 2 (regional regulations p. 21, water-specific tables p. 22-26).",
+    "Every fresh water of build/rules.json gets the 'regional' rule, except a water with \"regional\": false.",
+    "A rule: from/to (MM-DD), type (retain | release | closed | gear), lim, and 'where' for a part of the water.",
+    "A rule without 'where' is for the whole line that the map draws. A 'closed' rule without 'where' closes the whole line for steelhead.",
+    "A text is {uk, en, fr} or '@name' of an entry in 'texts'.",
+    "'watch' is the reviewed state of the sources: watch_steelhead.py compares gov.bc.ca with it every day and opens an issue on a change. After a review, replace it with the output of: python watch_steelhead.py --baseline; and set source.checked."
+  ],
+  "source": {
+    "title": "BC Freshwater Fishing Regulations Synopsis 2025-2027, Region 2",
+    "url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/freshwater-fishing/region_2_lower_mainland.pdf",
+    "inSeason": "https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/fishing/fishing-regulations",
+    "validTo": "2027-03-31",
+    "checked": "2026-12-12"
+  },
+  "watch": {
+    "pdf": {"lastModified": "Tue, 18 Nov 2025 21:15:16 GMT", "sha256": "4c2a8b8440520db4a89ef728104a581baa3d4edf3897d3bea3b0c74c442247e1"},
+    "inSeason": [
+      {"table": "Region 2", "water": "Fraser River", "change": "Rescind the “No Fishing for trout in the Fraser mainstem upstream of the CPR Bridge at Mission from September 1 to November 15, excluding tributaries, sloughs, Jesperson’s Side Channel, Herrling Island Side Channel and Ruby Creek Side Channel” closure", "date": "May 16, 2025"},
+      {"table": "Region 2", "water": "Chilliwack Lake, Upper Pitt River", "change": "The Bull Trout Reward Tagging Program in Chilliwack Lake and Upper Pitt River listed on page 21 of the 2025 - 2027 Freshwater Fishing Regulations Synopsis ended in 2023 and $100 reward tags are no longer being issued", "date": "August 13, 2025"},
+      {"table": "Region 2", "water": "Fraser River", "change": "No fishing for steelhead downstream of Spuzzum Creek confluence with the Fraser River (mainstem) August 15 to December 31.", "date": "September 16, 2025"},
+      {"table": "Region 2", "water": "Stave River", "change": "No Fishing in the Northrop Spawning Channel, from the intake downstream to where the channel joins the Stave River main, including its tributaries containing the fishway.", "date": "November 18, 2025"}
+    ]
+  },
+  "texts": {
+    "regional": {"uk": "2 заводські на день (понад 50 см); диких відпустити", "en": "2 hatchery per day (over 50 cm); release wild", "fr": "2 d'écloserie par jour (plus de 50 cm); remettre les sauvages à l'eau"},
+    "closed": {"uk": "Ловити заборонено", "en": "No fishing", "fr": "Pêche interdite"},
+    "release": {"uk": "Лише відпустити (catch and release)", "en": "Catch and release only", "fr": "Remise à l'eau seulement"},
+    "baitBan": {"uk": "Заборона наживки", "en": "Bait ban", "fr": "Appâts interdits"},
+    "night": {"uk": "Ловити заборонено від години після заходу до години перед сходом сонця", "en": "No fishing from one hour after sunset to one hour before sunrise", "fr": "Pêche interdite d'une heure après le coucher du soleil à une heure avant son lever"},
+    "night2105": {"uk": "Ловити заборонено з 21:00 до 05:00", "en": "No fishing from 21:00 to 05:00", "fr": "Pêche interdite de 21 h à 5 h"},
+    "squamishTribs": {"uk": "Стілхед: притоки Squamish закриті, крім Ashlu Creek, Cheakamus, Elaho, Mamquam і Squamish Powerhouse Channel.", "en": "Steelhead: Squamish River tributaries are closed, except Ashlu Creek, the Cheakamus, Elaho and Mamquam Rivers and the Squamish Powerhouse Channel.", "fr": "Steelhead : les affluents de la Squamish sont fermés, sauf l'Ashlu Creek, les rivières Cheakamus, Elaho et Mamquam et le Squamish Powerhouse Channel."}
+  },
+  "regional": {"from": "04-01", "to": "03-31", "type": "retain", "lim": "@regional"},
+  "waters": {
+    "alouette": {"rules": [
+      {"from": "04-01", "to": "03-31", "type": "closed", "lim": "@closed",
+       "where": {"uk": "Вище знаків межі біля Alouette River Management Society (49° 14.790'N, 122° 32.080'W)", "en": "Upstream of the boundary signs near the Alouette River Management Society (49° 14.790'N, 122° 32.080'W)", "fr": "En amont des panneaux de limite près de l'Alouette River Management Society (49° 14,790' N, 122° 32,080' O)"}},
+      {"from": "05-01", "to": "06-30", "type": "closed", "lim": "@closed",
+       "where": {"uk": "Вище 216th Street (разом з North Alouette)", "en": "Upstream of 216th Street (including the North Alouette River)", "fr": "En amont de la 216th Street (avec la North Alouette River)"}}
+    ]},
+    "n-alouette": {"rules": [
+      {"from": "05-01", "to": "06-30", "type": "closed", "lim": "@closed",
+       "where": {"uk": "Вище 216th Street (Fifth Ave)", "en": "Upstream of 216th Street (Fifth Ave)", "fr": "En amont de la 216th Street (Fifth Ave)"}}
+    ]},
+    "ashlu": {"rules": [{"from": "04-01", "to": "03-31", "type": "gear", "lim": "@baitBan"}], "notes": ["@squamishTribs"]},
+    "capilano": {"regional": false, "rules": [
+      {"from": "04-01", "to": "03-31", "type": "release", "lim": "@release"},
+      {"from": "08-01", "to": "10-31", "type": "gear", "lim": "@baitBan"},
+      {"from": "04-01", "to": "03-31", "type": "closed", "lim": "@closed",
+       "where": {"uk": "Вище знаків межі біля пішохідного мосту, приблизно за 100 м нижче рибного загородження", "en": "Upstream of the boundary signs at the footbridge, about 100 m downstream of the fish fence", "fr": "En amont des panneaux de limite à la passerelle, à environ 100 m en aval de la barrière à poissons"}}
+    ]},
+    "chapman": {"rules": [
+      {"from": "05-01", "to": "06-30", "type": "closed", "lim": "@closed"},
+      {"from": "04-01", "to": "03-31", "type": "closed", "lim": "@closed",
+       "where": {"uk": "Від водоспаду до точки за 100 м нижче нього", "en": "From the falls to 100 m downstream", "fr": "De la chute jusqu'à 100 m en aval"}}
+    ]},
+    "cheakamus": {"rules": [{"from": "04-01", "to": "03-31", "type": "gear", "lim": "@baitBan"}], "notes": ["@squamishTribs"]},
+    "chehalis": {"rules": [
+      {"from": "05-01", "to": "05-31", "type": "closed", "lim": "@closed"},
+      {"from": "04-01", "to": "03-31", "type": "closed", "lim": "@closed",
+       "where": {"uk": "Від витоку з Chehalis Lake до головного лісовозного мосту (приблизно 2,4 км нижче озера)", "en": "From the outlet of Chehalis Lake to the main logging road bridge (about 2.4 km downstream of the lake)", "fr": "De la décharge du Chehalis Lake jusqu'au pont forestier principal (environ 2,4 km en aval du lac)"}}
+    ]},
+    "chilliwack": {"rules": [
+      {"from": "06-01", "to": "06-30", "type": "closed", "lim": {"uk": "Ловити заборонено (Sumas River — ні)", "en": "No fishing (not the Sumas River)", "fr": "Pêche interdite (sauf la Sumas River)"}},
+      {"from": "04-01", "to": "03-31", "type": "closed", "lim": "@closed",
+       "where": {"uk": "Вище знаків за 100 м нижче злиття зі Slesse Creek", "en": "Upstream of the boundary signs 100 m downstream of the Slesse Creek confluence", "fr": "En amont des panneaux situés 100 m en aval du confluent du Slesse Creek"}},
+      {"from": "04-01", "to": "05-31", "type": "closed", "lim": "@closed",
+       "where": {"uk": "Від знаків нижче Slesse Creek до мосту Tamihi Rapids", "en": "From the signs below Slesse Creek down to the Tamihi Rapids Bridge", "fr": "Des panneaux sous le Slesse Creek jusqu'au pont des rapides Tamihi"}},
+      {"from": "05-01", "to": "05-31", "type": "closed", "lim": "@closed",
+       "where": {"uk": "Від мосту Tamihi Rapids до мосту Vedder Crossing", "en": "From the Tamihi Rapids Bridge down to the Vedder Crossing Bridge", "fr": "Du pont des rapides Tamihi jusqu'au pont de Vedder Crossing"}},
+      {"from": "05-01", "to": "05-31", "type": "gear",
+       "lim": {"uk": "Лише нахлист, заборона наживки", "en": "Fly fishing only, bait ban", "fr": "Pêche à la mouche seulement, appâts interdits"},
+       "where": {"uk": "Нижче мосту Vedder Crossing", "en": "Downstream of the Vedder Crossing Bridge", "fr": "En aval du pont de Vedder Crossing"}}
+    ], "notes": [{"uk": "Стілхед: Synopsis не включає Sumas River у рядок Chilliwack / Vedder, тому на Sumas діють лише регіональні правила.", "en": "Steelhead: the Synopsis row for the Chilliwack / Vedder does not include the Sumas River, so only the regional rules apply on the Sumas.", "fr": "Steelhead : la ligne Chilliwack / Vedder du Synopsis n'inclut pas la Sumas River; seules les règles régionales s'y appliquent."}]},
+    "coquitlam": {"rules": [
+      {"from": "05-01", "to": "06-30", "type": "closed", "lim": "@closed"},
+      {"from": "07-01", "to": "10-15", "type": "release",
+       "lim": {"uk": "Квота — 2 заводські форелі лише 20–30 см, тож стілхеда (понад 50 см) відпустити", "en": "Quota is 2 hatchery trout of 20–30 cm only, so release steelhead (over 50 cm)", "fr": "Quota : 2 truites d'écloserie de 20 à 30 cm seulement; remettre le steelhead (plus de 50 cm) à l'eau"},
+       "where": {"uk": "Від мосту Lougheed Highway до мосту Mary Hill Bypass", "en": "From the Lougheed Highway Bridge to the Mary Hill Bypass Bridge", "fr": "Du pont de la Lougheed Highway jusqu'au pont du Mary Hill Bypass"}}
+    ]},
+    "fraser-closed": {"rules": [
+      {"from": "08-15", "to": "12-31", "type": "closed", "lim": {"uk": "Ловити стілхеда заборонено (основне русло)", "en": "No fishing for steelhead (mainstem)", "fr": "Pêche au steelhead interdite (cours principal)"}},
+      {"from": "04-01", "to": "03-31", "type": "gear", "lim": "@night"}
+    ]},
+    "harrison": {"rules": [{"from": "04-01", "to": "03-31", "type": "gear", "lim": "@night"}]},
+    "kanaka": {"rules": [
+      {"from": "05-01", "to": "06-30", "type": "closed", "lim": "@closed"},
+      {"from": "04-01", "to": "03-31", "type": "closed", "lim": "@closed",
+       "where": {"uk": "Від водоспаду Cliff Park до 112th Avenue", "en": "From Cliff Park Falls to 112th Avenue", "fr": "De la chute du parc Cliff jusqu'à la 112th Avenue"}}
+    ]},
+    "khartoum": {"regional": false, "rules": [
+      {"from": "04-01", "to": "03-31", "type": "retain", "lim": {"uk": "Райдужна форель і заводський стілхед — разом 6 на день", "en": "Rainbow trout and hatchery steelhead: 6 per day together", "fr": "Truite arc-en-ciel et steelhead d'écloserie : 6 par jour au total"}}
+    ]},
+    "little-campbell": {"rules": [
+      {"from": "04-01", "to": "06-30", "type": "closed", "lim": "@closed"},
+      {"from": "08-01", "to": "12-31", "type": "gear", "lim": "@night2105"},
+      {"from": "08-15", "to": "09-30", "type": "closed", "lim": "@closed",
+       "where": {"uk": "Від знаків межі до пішохідного мосту в кінці Stayte Road", "en": "From the boundary signs down to the footbridge at the foot of Stayte Road", "fr": "Des panneaux de limite jusqu'à la passerelle au bout de Stayte Road"}},
+      {"from": "04-01", "to": "03-31", "type": "closed", "lim": "@closed",
+       "where": {"uk": "Вище 12th Avenue", "en": "Upstream of 12th Avenue", "fr": "En amont de la 12th Avenue"}}
+    ]},
+    "lois": {"regional": false, "rules": [
+      {"from": "04-01", "to": "03-31", "type": "retain", "lim": {"uk": "Райдужна форель і заводський стілхед — разом 6 на день", "en": "Rainbow trout and hatchery steelhead: 6 per day together", "fr": "Truite arc-en-ciel et steelhead d'écloserie : 6 par jour au total"}}
+    ]},
+    "mamquam": {"rules": [{"from": "04-01", "to": "03-31", "type": "gear", "lim": "@baitBan"}], "notes": ["@squamishTribs"]},
+    "nicomekl": {"rules": [
+      {"from": "04-01", "to": "06-30", "type": "closed", "lim": "@closed"},
+      {"from": "08-01", "to": "12-31", "type": "gear", "lim": "@night2105"},
+      {"from": "04-01", "to": "03-31", "type": "closed", "lim": "@closed",
+       "where": {"uk": "Вище 208th Street (Berry Road)", "en": "Upstream of 208th Street (Berry Road)", "fr": "En amont de la 208th Street (Berry Road)"}}
+    ]},
+    "norrish": {"rules": [{"from": "05-01", "to": "06-30", "type": "closed", "lim": "@closed"}]},
+    "serpentine": {"rules": [
+      {"from": "04-01", "to": "06-30", "type": "closed", "lim": "@closed"},
+      {"from": "08-01", "to": "12-31", "type": "gear", "lim": "@night2105"},
+      {"from": "04-01", "to": "03-31", "type": "closed", "lim": "@closed",
+       "where": {"uk": "Вище 168th Street біля Bothwell Park", "en": "Upstream of 168th Street at Bothwell Park", "fr": "En amont de la 168th Street, au parc Bothwell"}}
+    ]},
+    "squamish": {"rules": [{"from": "04-01", "to": "03-31", "type": "gear", "lim": "@baitBan"}], "notes": ["@squamishTribs"]},
+    "stave": {"rules": [], "notes": [{"uk": "Стілхед: нерестові канали Ruskin і Northrop закриті для будь-якої риболовлі. На Stave частину заводського стілхеда мітять обрізаною верхньощелепною кісткою (maxillary clip); що робити з такою рибою, див. Synopsis, с. 76.", "en": "Steelhead: the Ruskin and Northrop spawning channels are closed to all fishing. On the Stave, some hatchery steelhead have a clipped maxillary (jaw) bone; see Synopsis page 76 for what to do with such a fish.", "fr": "Steelhead : les chenaux de frai Ruskin et Northrop sont fermés à toute pêche. Sur la Stave, certains steelhead d'écloserie ont le maxillaire (mâchoire) coupé; voir la page 76 du Synopsis pour savoir quoi faire d'un tel poisson."}]}
+  }
+}

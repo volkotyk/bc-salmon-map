@@ -2,7 +2,7 @@
 
 [English](README.md) · **Українська**
 
-Інтерактивна карта: де і коли можна ловити тихоокеанського лосося в Lower Mainland (B.C.), за видом і датою.
+Інтерактивна карта: де і коли можна ловити тихоокеанського лосося в Lower Mainland (B.C.), за видом і датою. Вона також показує правила для стілхеда в прісних водах.
 Сторінка доступна англійською, французькою та українською.
 
 **Карта:** https://volkotyk.github.io/bc-salmon-map/ · Українська [`#uk`](https://volkotyk.github.io/bc-salmon-map/#uk) · English [`#en`](https://volkotyk.github.io/bc-salmon-map/#en) · Français [`#fr`](https://volkotyk.github.io/bc-salmon-map/#fr)
@@ -39,6 +39,7 @@
 | Шар | Вміст | Джерело |
 |---|---|---|
 | Річки й озера (лінії) | 23 водойми DFO **Region 2 – Lower Mainland**: відкриття на лосося, ліміти, правила щодо снастей, ділянки | Таблиця DFO для прісних вод |
+| Стілхед (ті самі лінії) | Квота заводського стілхеда, води «лише відпустити», закриття і правила щодо снастей для тих самих 23 прісних водойм. Правил стілхеда для солоної води карта не показує | [BC Freshwater Fishing Regulations Synopsis 2025–2027, Region 2](https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/freshwater-fishing/region_2_lower_mainland.pdf), вручну |
 | Морські підзони (заливка) | Усі 31 підзона DFO **Area 28 і 29**: Howe Sound, Burrard Inlet, Strait of Georgia, припливна частина Fraser | Сторінки DFO для солоних вод + межі підзон DFO PFMA |
 | Сезонне закриття | Закриття гирла Fraser для лосося (1 серпня – 30 вересня), намальоване за координатами DFO | Сторінка DFO Area 29 |
 | Зараз у Fraser (панель) | Денний улов тестових сіток на Fraser: Albion для чавичі (Chinook), кети (Chum) і кижуча (Coho), Whonnock і Qualark для нерки (Sockeye) (і для горбуші (Pink) у роки горбуші). У кожному рядку: остання проба, сума за 7 днів, тренд, стовпчики за 28 днів. Найновіші звіти рибальських магазинів з видами й водоймами, які вони згадують; кнопка водойми переносить карту до неї | [DFO Albion test fishery](https://www.pac.dfo-mpo.gc.ca/fm-gp/fraser/albion-eng.html), [PSC test fishing results](https://www.psc.org/publications/fraser-panel-in-season-information/test-fishing-results/) (таблиці PDF), [Pacific Angler Friday Fishing Report](https://www.pacificangler.ca/blogs/learn), [Fred's Custom Tackle fishing reports](https://fredscustomtackle.com/pages/fishing-reports), Reddit [r/fishingBC](https://www.reddit.com/r/fishingBC/) і [r/chilliwack](https://www.reddit.com/r/chilliwack/) (публічні стрічки); хештеги Instagram і TikTok та публічна група Facebook *Vedder River Chilliwack Fishing Report* через скрапери [Apify](https://apify.com/) |
@@ -47,7 +48,8 @@
 
 Можливості:
 
-- Фільтр за видом: чавича (Chinook), кижуч (Coho), кета (Chum), горбуша (Pink), нерка (Sockeye). Поруч з українською назвою завжди є англійська назва DFO.
+- Фільтр за видом: чавича (Chinook), кижуч (Coho), кета (Chum), горбуша (Pink), нерка (Sockeye), стілхед (Steelhead). Поруч з українською назвою завжди є англійська назва DFO. «Усі відкриті» рахує лише п'ять видів лосося.
+- Стілхед: прісні води мають колір за квотою заводського стілхеда, «лише відпустити» і закриттями на вибрану дату. Правило для частини річки (наприклад, *від мосту Tamihi Rapids до мосту Vedder Crossing*) показане у вікні під цією частиною; лінія має колір відкритих частин. Морські підзони лишаються блідими контурами, бо правил стілхеда для солоної води на карті немає.
 - Картка розпізнавання: оберіть вид, і з'являться малюнки морської й нерестової форми та головні ознаки (ясна, плями на хвості, кольори).
 - Вибір дати: карта і список показують правила на цей день, зокрема періоди, що переходять через Новий рік.
 - Перемикач ліцензії: *Обидві*, *Прісна* (BC Freshwater Fishing Licence) або *Солона* (BC Tidal Waters Sport Fishing Licence). З однією ліцензією список і підсумок показують лише водойми, які вона покриває; інші водойми лишаються на карті блідими контурами, а їхнє вікно називає потрібну ліцензію. Вибір запам'ятовується.
@@ -89,6 +91,9 @@ build/
   fetch_hydro.py        рівень води ECCC у реальному часі, 14 днів, погодинно -> hydro.json (пост, що не відповів, зберігає попередні дані)
   hydro.json            дані рівня води (генерується; комітиться разом з reports.json)
   manual/reports.csv    звіти, додані вручну (див. «Додати дані вручну»)
+  manual/steelhead.json правила стілхеда, перенесені вручну з провінційного Synopsis (див. «Правила стілхеда»)
+  steelhead.py          перевіряє manual/steelhead.json за rules.json; assemble.py зупиняється на хибному файлі
+  watch_steelhead.py    щодня порівнює зміни посеред сезону на gov.bc.ca і PDF Регіону 2 з перевіреним станом
   manual/testfish.csv   рядки тестового лову чи підрахунків, додані вручну
   smoke.py              відкриває index.html у headless Chrome; CI не публікує сторінку, що падає на старті
   *.py                  завантаження геометрії + скрипти збирання, assemble.py
@@ -112,6 +117,33 @@ build/
 
 Звіт показується 21 день, рядок підрахунку — 28 днів, так само як автоматичні дані. Рядки лишаються в CSV та в історії git.
 Рядки для Albion, Whonnock і Qualark не приймаються, бо ці пункти збираються автоматично в інших одиницях зусилля.
+
+## Правила стілхеда
+
+Стілхед у прісній воді регулює провінція, а не DFO, тому `dfo/update.py` його не читає.
+Правила взято з [BC Freshwater Fishing Regulations Synopsis 2025–2027, Region 2](https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/freshwater-fishing/region_2_lower_mainland.pdf) (с. 21–26).
+Вони лежать у `build/manual/steelhead.json`, який ведуть вручну:
+
+- `regional` — квота Регіону 2 (2 заводські стілхеди понад 50 см на день, диких відпустити). Її отримує кожна прісна водойма, крім водойми з `"regional": false`.
+- `waters` — винятки з таблиці Synopsis: закриття, «лише відпустити», заборони наживки, нічні закриття. Правило з `where` діє на частині водойми.
+- `source.validTo` — кінець дії Synopsis (2027-03-31). Після цього дня сторінка показує попередження в режимі стілхеда, а збірка друкує попередження.
+
+Щоб змінити правило: відредагуйте файл, вкажіть у `source.checked` дату перевірки, запустіть `cd build && python steelhead.py && python run_all.py --page`.
+Хибний файл (невідома водойма, неправильна дата, немає перекладу) зупиняє збірку і показує причини.
+
+**Щоденна перевірка.** `build/watch_steelhead.py` працює в workflow публікації. Він не змінює правил: він порівнює два джерела з `watch` — перевіреним станом у тому самому файлі:
+
+| Джерело | Перевірка | Вартість |
+|---|---|---|
+| [Зміни посеред сезону](https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/fishing/fishing-regulations), таблиці *Provincial level* і *Region 2* | Рядки (вода, зміна, дата набрання чинності) проти `watch.inSeason` | Одна HTML-сторінка |
+| PDF Регіону 2 | `Last-Modified` із запиту HEAD; лише коли дата інша — завантаження і SHA-256 проти `watch.pdf` | Один запит HEAD; ~0,7 МБ при зміні |
+
+- **Зміна** (новий або зниклий рядок, новий PDF): workflow відкриває issue з міткою `steelhead-update` і рядками, а сторінка показує попередження в режимі стілхеда.
+  Перегляньте зміну, оновіть правила, якщо вона стосується води на карті. Потім замініть `watch` на вивід `cd build && python watch_steelhead.py --baseline`, вкажіть `source.checked`, зробіть push і закрийте issue.
+- **Джерело, яке скрипт не може прочитати** (немає таблиці чи її заголовка, у рядку не 3 клітинки, HTTP 4xx, PDF без `Last-Modified`): workflow відкриває issue, а job `steelhead-watch` падає, тому запуск червоний. Публікація не чекає на цей job, тож правила лосося далі оновлюються.
+- **Джерело не відповідає** (таймаут, HTTP 429 або 5xx): лише попередження; наступний запуск перевірить знову.
+- Одна issue на одну проблему: назва issue закінчується відбитком зміни, і workflow не відкриває другу issue з такою самою відкритою назвою.
+- Перевірка без мережі: `python watch_steelhead.py --page saved-page.html` (PDF тоді не перевіряється).
 
 Усе, що працює в GitHub Actions, використовує лише стандартну бібліотеку Python; `build/requirements.txt` потрібен тільки для перебудови геометрії.
 
@@ -205,6 +237,7 @@ python run_all.py --page     # лише перезібрати index.html піс
 
 Діаграми C4 у [docs/architecture.md](docs/architecture.md) показують, які дані надходять автоматично, а які вручну (англійською).
 
+- BC Freshwater Fishing Regulations Synopsis 2025–2027, Region 2 – Lower Mainland (стілхед): https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/freshwater-fishing/region_2_lower_mainland.pdf (перевірено 2026-12-12)
 - DFO, Region 2 – Lower Mainland, лосось у прісних водах: https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/fresh-douce/region2-eng.html (стан на 2026-09-16)
 - DFO, Area 28, солоні води: https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/tidal-maree/a-s28-eng.html (стан на 2026-09-01)
 - DFO, Area 29, солоні води: https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/tidal-maree/a-s29-eng.html (стан на 2026-09-05)
