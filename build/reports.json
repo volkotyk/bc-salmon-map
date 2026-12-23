@@ -1,7 +1,15 @@
 {
- "generated": "2026-12-22T21:39Z",
+ "generated": "2026-12-23T20:47Z",
  "testfish": [],
  "reports": [
+  {
+   "src": "Fred's Custom Tackle",
+   "title": "Fishing Report | Chilliwack/Vedder River",
+   "url": "https://fredscustomtackle.com/blogs/fishing-reports/fishing-report",
+   "date": "2026-12-23",
+   "sp": [],
+   "w": ["chilliwack"]
+  },
   {
    "src": "Pacific Angler",
    "title": "Pacific Angler Friday Fishing Report: December 18, 2026",
@@ -25,14 +33,6 @@
    "date": "2026-12-04",
    "sp": ["chinook", "coho", "chum"],
    "w": ["squamish", "stave", "harrison", "chehalis", "28-1"]
-  },
-  {
-   "src": "Fred's Custom Tackle",
-   "title": "Fishing Report | Chilliwack/Vedder River",
-   "url": "https://fredscustomtackle.com/blogs/fishing-reports/fishing-report",
-   "date": "2026-11-04",
-   "sp": ["chinook", "coho", "chum"],
-   "w": ["chilliwack"]
   }
  ]
 }
