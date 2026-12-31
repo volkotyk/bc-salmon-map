@@ -8,12 +8,12 @@
   "area28": {
    "title": "Area 28",
    "url": "https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/tidal-maree/a-s28-eng.html",
-   "dfoDate": "2026-12-11"
+   "dfoDate": "2026-12-31"
   },
   "area29": {
    "title": "Area 29",
    "url": "https://www.pac.dfo-mpo.gc.ca/fm-gp/rec/tidal-maree/a-s29-eng.html",
-   "dfoDate": "2026-12-11"
+   "dfoDate": "2026-12-31"
   }
  },
  "waters": [
@@ -1374,13 +1374,13 @@
     },
     {
      "sp": "all",
-     "from": "09-01",
-     "to": "03-31",
+     "from": "12-31",
+     "to": "12-31",
      "type": "gear",
      "lim": {
-      "uk": "Заборонено: гачок з кількома вістрями",
-      "en": "Not allowed: a hook having more than one point",
-      "fr": "Interdit : hameçon à plusieurs pointes"
+      "uk": "Заборонено: будь-яким способом",
+      "en": "Not allowed: any gear or method",
+      "fr": "Interdit : tout engin ou méthode"
      }
     },
     {
@@ -1404,10 +1404,32 @@
       "en": "Not allowed: a hook having a single point greater than 22 mm from point to shank",
       "fr": "Interdit : hameçon à une pointe de plus de 22 mm entre la pointe et la tige"
      }
+    },
+    {
+     "sp": "all",
+     "from": "09-01",
+     "to": "03-31",
+     "type": "gear",
+     "lim": {
+      "uk": "Заборонено: гачок з кількома вістрями",
+      "en": "Not allowed: a hook having more than one point",
+      "fr": "Interdit : hameçon à plusieurs pointes"
+     }
+    },
+    {
+     "sp": "all",
+     "from": "12-31",
+     "to": "12-31",
+     "type": "gear",
+     "lim": {
+      "uk": "Заборонено: dead finfish other than roe",
+      "en": "Not allowed: dead finfish other than roe",
+      "fr": "Interdit : dead finfish other than roe"
+     }
     }
    ],
    "notes": [],
-   "asOf": "2026-12-11",
+   "asOf": "2026-12-31",
    "subNotes": {
     "28-1": [
      {
@@ -1507,13 +1529,13 @@
     },
     {
      "sp": "all",
-     "from": "09-01",
-     "to": "03-31",
+     "from": "12-31",
+     "to": "12-31",
      "type": "gear",
      "lim": {
-      "uk": "Заборонено: гачок з кількома вістрями",
-      "en": "Not allowed: a hook having more than one point",
-      "fr": "Interdit : hameçon à plusieurs pointes"
+      "uk": "Заборонено: будь-яким способом",
+      "en": "Not allowed: any gear or method",
+      "fr": "Interdit : tout engin ou méthode"
      }
     },
     {
@@ -1537,10 +1559,32 @@
       "en": "Not allowed: a hook having a single point greater than 22 mm from point to shank",
       "fr": "Interdit : hameçon à une pointe de plus de 22 mm entre la pointe et la tige"
      }
+    },
+    {
+     "sp": "all",
+     "from": "09-01",
+     "to": "03-31",
+     "type": "gear",
+     "lim": {
+      "uk": "Заборонено: гачок з кількома вістрями",
+      "en": "Not allowed: a hook having more than one point",
+      "fr": "Interdit : hameçon à plusieurs pointes"
+     }
+    },
+    {
+     "sp": "all",
+     "from": "12-31",
+     "to": "12-31",
+     "type": "gear",
+     "lim": {
+      "uk": "Заборонено: dead finfish other than roe",
+      "en": "Not allowed: dead finfish other than roe",
+      "fr": "Interdit : dead finfish other than roe"
+     }
     }
    ],
    "notes": [],
-   "asOf": "2026-12-11",
+   "asOf": "2026-12-31",
    "subNotes": {
     "28-8": [
      {
@@ -1625,13 +1669,13 @@
     },
     {
      "sp": "all",
-     "from": "09-01",
-     "to": "03-31",
+     "from": "12-31",
+     "to": "12-31",
      "type": "gear",
      "lim": {
-      "uk": "Заборонено: гачок з кількома вістрями",
-      "en": "Not allowed: a hook having more than one point",
-      "fr": "Interdit : hameçon à plusieurs pointes"
+      "uk": "Заборонено: будь-яким способом",
+      "en": "Not allowed: any gear or method",
+      "fr": "Interdit : tout engin ou méthode"
      }
     },
     {
@@ -1655,10 +1699,32 @@
       "en": "Not allowed: a hook having a single point greater than 22 mm from point to shank",
       "fr": "Interdit : hameçon à une pointe de plus de 22 mm entre la pointe et la tige"
      }
+    },
+    {
+     "sp": "all",
+     "from": "09-01",
+     "to": "03-31",
+     "type": "gear",
+     "lim": {
+      "uk": "Заборонено: гачок з кількома вістрями",
+      "en": "Not allowed: a hook having more than one point",
+      "fr": "Interdit : hameçon à plusieurs pointes"
+     }
+    },
+    {
+     "sp": "all",
+     "from": "12-31",
+     "to": "12-31",
+     "type": "gear",
+     "lim": {
+      "uk": "Заборонено: dead finfish other than roe",
+      "en": "Not allowed: dead finfish other than roe",
+      "fr": "Interdit : dead finfish other than roe"
+     }
     }
    ],
    "notes": [],
-   "asOf": "2026-12-11",
+   "asOf": "2026-12-31",
    "subNotes": {}
   },
   {
@@ -1737,13 +1803,13 @@
     },
     {
      "sp": "all",
-     "from": "09-01",
-     "to": "03-31",
+     "from": "12-31",
+     "to": "12-31",
      "type": "gear",
      "lim": {
-      "uk": "Заборонено: гачок з кількома вістрями",
-      "en": "Not allowed: a hook having more than one point",
-      "fr": "Interdit : hameçon à plusieurs pointes"
+      "uk": "Заборонено: будь-яким способом",
+      "en": "Not allowed: any gear or method",
+      "fr": "Interdit : tout engin ou méthode"
      }
     },
     {
@@ -1767,6 +1833,28 @@
       "en": "Not allowed: a hook having a single point greater than 22 mm from point to shank",
       "fr": "Interdit : hameçon à une pointe de plus de 22 mm entre la pointe et la tige"
      }
+    },
+    {
+     "sp": "all",
+     "from": "09-01",
+     "to": "03-31",
+     "type": "gear",
+     "lim": {
+      "uk": "Заборонено: гачок з кількома вістрями",
+      "en": "Not allowed: a hook having more than one point",
+      "fr": "Interdit : hameçon à plusieurs pointes"
+     }
+    },
+    {
+     "sp": "all",
+     "from": "12-31",
+     "to": "12-31",
+     "type": "gear",
+     "lim": {
+      "uk": "Заборонено: dead finfish other than roe",
+      "en": "Not allowed: dead finfish other than roe",
+      "fr": "Interdit : dead finfish other than roe"
+     }
     }
    ],
    "notes": [
@@ -1776,7 +1864,7 @@
      "fr": "Rappel : In tidal waters, it is illegal to angle with a fishing line that has more than one hook, artificial lure or artificial fly attached, with the following exceptions: (1) When bait fishing, you may attach multiple hooks to hold a single piece of bait as long as the hooks are not arranged to catch more than one fish. (2) When fishing for herring, mackerel, northern anchovy, Pacific sand lance or Pacific sardine you may attach any number of hooks to a line. (3) In the tidal waters of the Fraser River (see area boundary description below), you may fish with two hooks, artificial lures or artificial flies (on one line)."
     }
    ],
-   "asOf": "2026-12-11",
+   "asOf": "2026-12-31",
    "subNotes": {
     "29-1": [
      {
@@ -1835,13 +1923,13 @@
     },
     {
      "sp": "all",
-     "from": "09-01",
-     "to": "03-31",
+     "from": "12-31",
+     "to": "12-31",
      "type": "gear",
      "lim": {
-      "uk": "Заборонено: гачок з кількома вістрями",
-      "en": "Not allowed: a hook having more than one point",
-      "fr": "Interdit : hameçon à plusieurs pointes"
+      "uk": "Заборонено: будь-яким способом",
+      "en": "Not allowed: any gear or method",
+      "fr": "Interdit : tout engin ou méthode"
      }
     },
     {
@@ -1865,6 +1953,28 @@
       "en": "Not allowed: a hook having a single point greater than 22 mm from point to shank",
       "fr": "Interdit : hameçon à une pointe de plus de 22 mm entre la pointe et la tige"
      }
+    },
+    {
+     "sp": "all",
+     "from": "09-01",
+     "to": "03-31",
+     "type": "gear",
+     "lim": {
+      "uk": "Заборонено: гачок з кількома вістрями",
+      "en": "Not allowed: a hook having more than one point",
+      "fr": "Interdit : hameçon à plusieurs pointes"
+     }
+    },
+    {
+     "sp": "all",
+     "from": "12-31",
+     "to": "12-31",
+     "type": "gear",
+     "lim": {
+      "uk": "Заборонено: dead finfish other than roe",
+      "en": "Not allowed: dead finfish other than roe",
+      "fr": "Interdit : dead finfish other than roe"
+     }
     }
    ],
    "notes": [
@@ -1874,7 +1984,7 @@
      "fr": "Rappel : In tidal waters, it is illegal to angle with a fishing line that has more than one hook, artificial lure or artificial fly attached, with the following exceptions: (1) When bait fishing, you may attach multiple hooks to hold a single piece of bait as long as the hooks are not arranged to catch more than one fish. (2) When fishing for herring, mackerel, northern anchovy, Pacific sand lance or Pacific sardine you may attach any number of hooks to a line. (3) In the tidal waters of the Fraser River (see area boundary description below), you may fish with two hooks, artificial lures or artificial flies (on one line)."
     }
    ],
-   "asOf": "2026-12-11",
+   "asOf": "2026-12-31",
    "subNotes": {
     "29-9": [
      {
@@ -1958,13 +2068,13 @@
     },
     {
      "sp": "all",
-     "from": "09-01",
-     "to": "03-31",
+     "from": "12-31",
+     "to": "12-31",
      "type": "gear",
      "lim": {
-      "uk": "Заборонено: гачок з кількома вістрями",
-      "en": "Not allowed: a hook having more than one point",
-      "fr": "Interdit : hameçon à plusieurs pointes"
+      "uk": "Заборонено: будь-яким способом",
+      "en": "Not allowed: any gear or method",
+      "fr": "Interdit : tout engin ou méthode"
      }
     },
     {
@@ -1988,6 +2098,28 @@
       "en": "Not allowed: a hook having a single point greater than 22 mm from point to shank",
       "fr": "Interdit : hameçon à une pointe de plus de 22 mm entre la pointe et la tige"
      }
+    },
+    {
+     "sp": "all",
+     "from": "09-01",
+     "to": "03-31",
+     "type": "gear",
+     "lim": {
+      "uk": "Заборонено: гачок з кількома вістрями",
+      "en": "Not allowed: a hook having more than one point",
+      "fr": "Interdit : hameçon à plusieurs pointes"
+     }
+    },
+    {
+     "sp": "all",
+     "from": "12-31",
+     "to": "12-31",
+     "type": "gear",
+     "lim": {
+      "uk": "Заборонено: dead finfish other than roe",
+      "en": "Not allowed: dead finfish other than roe",
+      "fr": "Interdit : dead finfish other than roe"
+     }
     }
    ],
    "notes": [
@@ -1997,7 +2129,7 @@
      "fr": "Rappel : In tidal waters, it is illegal to angle with a fishing line that has more than one hook, artificial lure or artificial fly attached, with the following exceptions: (1) When bait fishing, you may attach multiple hooks to hold a single piece of bait as long as the hooks are not arranged to catch more than one fish. (2) When fishing for herring, mackerel, northern anchovy, Pacific sand lance or Pacific sardine you may attach any number of hooks to a line. (3) In the tidal waters of the Fraser River (see area boundary description below), you may fish with two hooks, artificial lures or artificial flies (on one line)."
     }
    ],
-   "asOf": "2026-12-11",
+   "asOf": "2026-12-31",
    "subNotes": {
     "29-11": [
      {
