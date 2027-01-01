@@ -23,14 +23,14 @@ barbless hook and line |
 4 |
 Open |
 Coho salmon (hatchery and wild combined) |
-28-1 to 28-10 |
+28-1 to 28-7 and 28-9 |
 30cm |
 barbless hook and line |
 2 Combined Total
 * Consisting of no more than: 2 - Hatchery - marked
 0 - Wild - unmarked
 Open |
-28-11 to 28-14 |
+28-8 and 28-10 to 28-14 |
 30cm |
 barbless hook and line |
 0 |
@@ -47,7 +47,7 @@ Sockeye salmon |
 barbless hook and line |
 0 |
 Non Retention |
-Last updated: 2026-12-11
+Last updated: 2026-12-31
 Restrictions
 Always check for protected areas [#area-closures].
 Species |
@@ -55,37 +55,26 @@ Areas |
 Restriction type |
 Restriction details |
 Finfish |
-Mannion Bay (Deep Bay) [#_7210] |
-Closed |
-any gear or method (Sep 1 to Dec 31) |
-Point Atkinson [#_7158] |
+Point Atkinson [#_5469] |
 Closed |
 any gear or method (year round ) |
-Porteau Cove [#_5401] |
+Porteau Cove [#_2485] |
 Closed |
 any gear or method (year round ) |
-Whytecliff Park [#_7668] |
+Whytecliff Park [#_507] |
 Closed |
 any gear or method (year round ) |
 28-8,28-10 |
 Reminder |
 Closed to harvesting per navigational closures in sub-areas 28-8 (False Creek) and 28-10 (Burrard Inlet, partial). |
 Salmon |
-Capilano River [#_6329] |
-Gear Restriction |
-You are not allowed to fish using the following gears and methods:
-a hook having a single point greater than 15 mm from point to shank (Aug 1 to Dec 31)
-Seymour River [#_9754] |
-Gear Restriction |
-You are not allowed to fish using the following gears and methods:
-a hook having a single point greater than 15 mm from point to shank (Aug 1 to Dec 31)
 Coastwide |
 Daily Limit Pieces |
 4 - The daily limit for all species of Pacific salmon from tidal and fresh waters combined is four. Individual species limits also apply. |
 28 |
 Gear Restriction |
 You are not allowed to fish using the following gears and methods:
-any gear or method (Dec 31 to Dec 31)
+a hook having more than one point (Sep 1 to Mar 31)
 28 |
 Gear Restriction |
 You are not allowed to fish using the following gears and methods:
@@ -94,14 +83,6 @@ barbed hook (year round )
 Gear Restriction |
 You are not allowed to fish using the following gears and methods:
 a hook having a single point greater than 22 mm from point to shank (Sep 1 to Mar 31)
-28 |
-Gear Restriction |
-You are not allowed to fish using the following gears and methods:
-a hook having more than one point (Sep 1 to Mar 31)
-28 |
-Gear Restriction |
-You are not allowed to fish using the following gears and methods:
-dead finfish other than roe (Dec 31 to Dec 31)
 Coastwide |
 Reminder |
 When Open, the Possession Limit for salmon is twice the Daily Limit. |
@@ -126,17 +107,11 @@ Area descriptions
 Area |
 Map |
 Area description |
-Capilano River |
-In Subarea 28-9, that portion of the mouth of the Capilano River, in the waters of Burrard Inlet bounded by a line from the north end of the 14th Street pier, in West Vancouver, thence to the light at Prospect Point, thence to the north tower of the First Narrows Bridge (in Area 28). |
 Coastwide |
-Mannion Bay (Deep Bay) |
-In Area 28, the waters of Mannion Bay (Deep Bay) on Bowen Island, lying westerly of a line between two fishing boundary signs near the entrance to Mannion Bay. |
 Point Atkinson |
 That portion of Subarea 28-6 bounded by a line commencing at the southwest entrance to Starboat Cove, thence seaward in a southwest direction for 85 m, thence westerly following the shoreline for 100 m, thence to the southernmost tip of Point Atkinson (125 m east of the lighthouse) [Point Atkinson]. |
 Porteau Cove |
 That portion of Subarea 28-4 east of a line drawn from the white fishing boundary sign located at the south shore of Porteau Cove, northerly in a straight line to the white fishing boundary sign located on the north shore of Porteau Cove [Porteau Cove]. |
-Seymour River |
-In that portion of Subarea 28-10, the Seymour River from the BCR Railway bridge downstream to the fishing boundary signs located on the west and east shore of the Seymour River (in Area 28). |
 Whytecliff Park |
 That portion of Subarea 28-2 bounded by a line commencing from the southernmost point of Whytecliff Park, thence in a straight line to a point located 100 m east of the most south easterly point of Whyte Islet, thence following the southern shoreline of Whyte Islet at a distance of 100 m to a point lying 100 m from the most south westerly point of Whyte Islet, thence in a straight line to a point lying 100 m west of White Cliff Point, thence following the shoreline at a distance of 100 m in a northerly direction to a point 100 m north of Lookout Point, thence following the shoreline at a distance of 100 m in an easterly direction to a point 100 m perpendicular to the most northerly point of Whytecliff Park, thence to the northernmost point of Whytecliff Park on the mainland [Whytecliff Park]. |
 Last updated: 2026-12-31

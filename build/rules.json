@@ -1307,14 +1307,13 @@
     "28-5",
     "28-6",
     "28-7",
-    "28-9",
-    "28-10"
+    "28-9"
    ],
-   "subsLabel": "28-1…28-7, 28-9, 28-10",
+   "subsLabel": "28-1…28-7, 28-9",
    "name": {
-    "uk": "Area 28: 28-1…28-7, 28-9, 28-10",
-    "en": "Area 28: 28-1…28-7, 28-9, 28-10",
-    "fr": "Secteur 28 : 28-1…28-7, 28-9, 28-10"
+    "uk": "Area 28: 28-1…28-7, 28-9",
+    "en": "Area 28: 28-1…28-7, 28-9",
+    "fr": "Secteur 28 : 28-1…28-7, 28-9"
    },
    "rules": [
     {
@@ -1374,13 +1373,13 @@
     },
     {
      "sp": "all",
-     "from": "12-31",
-     "to": "12-31",
+     "from": "09-01",
+     "to": "03-31",
      "type": "gear",
      "lim": {
-      "uk": "Заборонено: будь-яким способом",
-      "en": "Not allowed: any gear or method",
-      "fr": "Interdit : tout engin ou méthode"
+      "uk": "Заборонено: гачок з кількома вістрями",
+      "en": "Not allowed: a hook having more than one point",
+      "fr": "Interdit : hameçon à plusieurs pointes"
      }
     },
     {
@@ -1404,28 +1403,6 @@
       "en": "Not allowed: a hook having a single point greater than 22 mm from point to shank",
       "fr": "Interdit : hameçon à une pointe de plus de 22 mm entre la pointe et la tige"
      }
-    },
-    {
-     "sp": "all",
-     "from": "09-01",
-     "to": "03-31",
-     "type": "gear",
-     "lim": {
-      "uk": "Заборонено: гачок з кількома вістрями",
-      "en": "Not allowed: a hook having more than one point",
-      "fr": "Interdit : hameçon à plusieurs pointes"
-     }
-    },
-    {
-     "sp": "all",
-     "from": "12-31",
-     "to": "12-31",
-     "type": "gear",
-     "lim": {
-      "uk": "Заборонено: dead finfish other than roe",
-      "en": "Not allowed: dead finfish other than roe",
-      "fr": "Interdit : dead finfish other than roe"
-     }
     }
    ],
    "notes": [],
@@ -1439,11 +1416,6 @@
      }
     ],
     "28-2": [
-     {
-      "uk": "Mannion Bay (Deep Bay): Закрито: будь-яким способом (1 вер – 31 гру)",
-      "en": "Mannion Bay (Deep Bay): Closed: any gear or method (Sep 1 – Dec 31)",
-      "fr": "Mannion Bay (Deep Bay) : Fermé : tout engin ou méthode (1 sept. – 31 déc.)"
-     },
      {
       "uk": "Whytecliff Park: Закрито: будь-яким способом (цілий рік)",
       "en": "Whytecliff Park: Closed: any gear or method (year round)",
@@ -1480,25 +1452,6 @@
       "en": "Point Atkinson: Closed: any gear or method (year round)",
       "fr": "Point Atkinson : Fermé : tout engin ou méthode (toute l'année)"
      }
-    ],
-    "28-9": [
-     {
-      "uk": "Capilano River: Обмеження спорядження: гачок з одним вістрям понад 15 мм від вістря до цівки (1 сер – 31 гру)",
-      "en": "Capilano River: Gear Restriction: a hook having a single point greater than 15 mm from point to shank (Aug 1 – Dec 31)",
-      "fr": "Capilano River : Restriction d'engin : hameçon à une pointe de plus de 15 mm entre la pointe et la tige (1 août – 31 déc.)"
-     }
-    ],
-    "28-10": [
-     {
-      "uk": "Нагадування: Закрито для вилову через навігаційні закриття в підзонах 28-8 (False Creek) і 28-10 (Burrard Inlet, частково).",
-      "en": "Reminder: Closed to harvesting per navigational closures in sub-areas 28-8 (False Creek) and 28-10 (Burrard Inlet, partial).",
-      "fr": "Rappel : Fermé à la récolte en raison des fermetures de navigation dans les sous-secteurs 28-8 (False Creek) et 28-10 (Burrard Inlet, en partie)."
-     },
-     {
-      "uk": "Seymour River: Обмеження спорядження: гачок з одним вістрям понад 15 мм від вістря до цівки (1 сер – 31 гру)",
-      "en": "Seymour River: Gear Restriction: a hook having a single point greater than 15 mm from point to shank (Aug 1 – Dec 31)",
-      "fr": "Seymour River : Restriction d'engin : hameçon à une pointe de plus de 15 mm entre la pointe et la tige (1 août – 31 déc.)"
-     }
     ]
    }
   },
@@ -1529,13 +1482,13 @@
     },
     {
      "sp": "all",
-     "from": "12-31",
-     "to": "12-31",
+     "from": "09-01",
+     "to": "03-31",
      "type": "gear",
      "lim": {
-      "uk": "Заборонено: будь-яким способом",
-      "en": "Not allowed: any gear or method",
-      "fr": "Interdit : tout engin ou méthode"
+      "uk": "Заборонено: гачок з кількома вістрями",
+      "en": "Not allowed: a hook having more than one point",
+      "fr": "Interdit : hameçon à plusieurs pointes"
      }
     },
     {
@@ -1559,28 +1512,6 @@
       "en": "Not allowed: a hook having a single point greater than 22 mm from point to shank",
       "fr": "Interdit : hameçon à une pointe de plus de 22 mm entre la pointe et la tige"
      }
-    },
-    {
-     "sp": "all",
-     "from": "09-01",
-     "to": "03-31",
-     "type": "gear",
-     "lim": {
-      "uk": "Заборонено: гачок з кількома вістрями",
-      "en": "Not allowed: a hook having more than one point",
-      "fr": "Interdit : hameçon à plusieurs pointes"
-     }
-    },
-    {
-     "sp": "all",
-     "from": "12-31",
-     "to": "12-31",
-     "type": "gear",
-     "lim": {
-      "uk": "Заборонено: dead finfish other than roe",
-      "en": "Not allowed: dead finfish other than roe",
-      "fr": "Interdit : dead finfish other than roe"
-     }
     }
    ],
    "notes": [],
@@ -1600,16 +1531,17 @@
    "d": "a28",
    "tidal": true,
    "subs": [
+    "28-10",
     "28-11",
     "28-12",
     "28-13",
     "28-14"
    ],
-   "subsLabel": "28-11…28-14",
+   "subsLabel": "28-10…28-14",
    "name": {
-    "uk": "Area 28: 28-11…28-14",
-    "en": "Area 28: 28-11…28-14",
-    "fr": "Secteur 28 : 28-11…28-14"
+    "uk": "Area 28: 28-10…28-14",
+    "en": "Area 28: 28-10…28-14",
+    "fr": "Secteur 28 : 28-10…28-14"
    },
    "rules": [
     {
@@ -1669,13 +1601,13 @@
     },
     {
      "sp": "all",
-     "from": "12-31",
-     "to": "12-31",
+     "from": "09-01",
+     "to": "03-31",
      "type": "gear",
      "lim": {
-      "uk": "Заборонено: будь-яким способом",
-      "en": "Not allowed: any gear or method",
-      "fr": "Interdit : tout engin ou méthode"
+      "uk": "Заборонено: гачок з кількома вістрями",
+      "en": "Not allowed: a hook having more than one point",
+      "fr": "Interdit : hameçon à plusieurs pointes"
      }
     },
     {
@@ -1699,33 +1631,19 @@
       "en": "Not allowed: a hook having a single point greater than 22 mm from point to shank",
       "fr": "Interdit : hameçon à une pointe de plus de 22 mm entre la pointe et la tige"
      }
-    },
-    {
-     "sp": "all",
-     "from": "09-01",
-     "to": "03-31",
-     "type": "gear",
-     "lim": {
-      "uk": "Заборонено: гачок з кількома вістрями",
-      "en": "Not allowed: a hook having more than one point",
-      "fr": "Interdit : hameçon à plusieurs pointes"
-     }
-    },
-    {
-     "sp": "all",
-     "from": "12-31",
-     "to": "12-31",
-     "type": "gear",
-     "lim": {
-      "uk": "Заборонено: dead finfish other than roe",
-      "en": "Not allowed: dead finfish other than roe",
-      "fr": "Interdit : dead finfish other than roe"
-     }
     }
    ],
    "notes": [],
    "asOf": "2026-12-31",
-   "subNotes": {}
+   "subNotes": {
+    "28-10": [
+     {
+      "uk": "Нагадування: Закрито для вилову через навігаційні закриття в підзонах 28-8 (False Creek) і 28-10 (Burrard Inlet, частково).",
+      "en": "Reminder: Closed to harvesting per navigational closures in sub-areas 28-8 (False Creek) and 28-10 (Burrard Inlet, partial).",
+      "fr": "Rappel : Fermé à la récolte en raison des fermetures de navigation dans les sous-secteurs 28-8 (False Creek) et 28-10 (Burrard Inlet, en partie)."
+     }
+    ]
+   }
   },
   {
    "id": "a29-1",
@@ -1772,11 +1690,11 @@
      "sp": "coho",
      "from": "04-01",
      "to": "03-31",
-     "type": "retain",
+     "type": "release",
      "lim": {
-      "uk": "2 на день, лише заводські (диких — 0), мін. 30 см",
-      "en": "2 per day, hatchery marked only (wild: 0), min. 30 cm",
-      "fr": "2 par jour, marqués d'écloserie seulement (sauvages : 0), min. 30 cm"
+      "uk": "Лише відпустити",
+      "en": "Non-retention (release only)",
+      "fr": "Remise à l'eau seulement"
      }
     },
     {
@@ -1803,13 +1721,13 @@
     },
     {
      "sp": "all",
-     "from": "12-31",
-     "to": "12-31",
+     "from": "09-01",
+     "to": "03-31",
      "type": "gear",
      "lim": {
-      "uk": "Заборонено: будь-яким способом",
-      "en": "Not allowed: any gear or method",
-      "fr": "Interdit : tout engin ou méthode"
+      "uk": "Заборонено: гачок з кількома вістрями",
+      "en": "Not allowed: a hook having more than one point",
+      "fr": "Interdit : hameçon à plusieurs pointes"
      }
     },
     {
@@ -1833,28 +1751,6 @@
       "en": "Not allowed: a hook having a single point greater than 22 mm from point to shank",
       "fr": "Interdit : hameçon à une pointe de plus de 22 mm entre la pointe et la tige"
      }
-    },
-    {
-     "sp": "all",
-     "from": "09-01",
-     "to": "03-31",
-     "type": "gear",
-     "lim": {
-      "uk": "Заборонено: гачок з кількома вістрями",
-      "en": "Not allowed: a hook having more than one point",
-      "fr": "Interdit : hameçon à plusieurs pointes"
-     }
-    },
-    {
-     "sp": "all",
-     "from": "12-31",
-     "to": "12-31",
-     "type": "gear",
-     "lim": {
-      "uk": "Заборонено: dead finfish other than roe",
-      "en": "Not allowed: dead finfish other than roe",
-      "fr": "Interdit : dead finfish other than roe"
-     }
     }
    ],
    "notes": [
@@ -1866,13 +1762,6 @@
    ],
    "asOf": "2026-12-31",
    "subNotes": {
-    "29-1": [
-     {
-      "uk": "Смуга 29-1 перед Chapman Creek: Coho salmon · Денний ліміт: 2",
-      "en": "Portion of Subarea 29-1 in front of Chapman Creek: Coho salmon · Daily Limit Pieces: 2",
-      "fr": "Partie du sous-secteur 29-1 devant le Chapman Creek : Saumon coho · Limite quotidienne : 2"
-     }
-    ],
     "29-3": [
      {
       "uk": "Нагадування: Умова ліцензії: даунригери заборонені в частинах підзон 28-1, 28-2, 28-3, 28-4 і 29-3 у зонах захисту скляних губок Howe Sound.",
@@ -1890,46 +1779,42 @@
     "29-6",
     "29-7",
     "29-9",
-    "29-10"
+    "29-10",
+    "29-11",
+    "29-12",
+    "29-13",
+    "29-14",
+    "29-15",
+    "29-16",
+    "29-17"
    ],
-   "subsLabel": "29-6, 29-7, 29-9, 29-10",
+   "subsLabel": "29-6, 29-7, 29-9…29-17",
    "name": {
-    "uk": "Area 29: 29-6, 29-7, 29-9, 29-10",
-    "en": "Area 29: 29-6, 29-7, 29-9, 29-10",
-    "fr": "Secteur 29 : 29-6, 29-7, 29-9, 29-10"
+    "uk": "Припливна Fraser, Roberts Bank, Boundary Bay",
+    "en": "Tidal Fraser, Roberts Bank, Boundary Bay",
+    "fr": "Fraser à marée, Roberts Bank, Boundary Bay"
    },
    "rules": [
     {
-     "sp": "chum",
+     "sp": "all",
      "from": "04-01",
      "to": "03-31",
-     "type": "retain",
+     "type": "closed",
      "lim": {
-      "uk": "4 на день, мін. 30 см",
-      "en": "4 per day, min. 30 cm",
-      "fr": "4 par jour, min. 30 cm"
-     }
-    },
-    {
-     "sp": "coho",
-     "from": "04-01",
-     "to": "03-31",
-     "type": "retain",
-     "lim": {
-      "uk": "2 на день, лише заводські (диких — 0), мін. 30 см",
-      "en": "2 per day, hatchery marked only (wild: 0), min. 30 cm",
-      "fr": "2 par jour, marqués d'écloserie seulement (sauvages : 0), min. 30 cm"
+      "uk": "Закрито для лосося (ліміт 0)",
+      "en": "Closed to salmon (limit 0)",
+      "fr": "Fermé au saumon (limite 0)"
      }
     },
     {
      "sp": "all",
-     "from": "12-31",
-     "to": "12-31",
+     "from": "09-01",
+     "to": "03-31",
      "type": "gear",
      "lim": {
-      "uk": "Заборонено: будь-яким способом",
-      "en": "Not allowed: any gear or method",
-      "fr": "Interdit : tout engin ou méthode"
+      "uk": "Заборонено: гачок з кількома вістрями",
+      "en": "Not allowed: a hook having more than one point",
+      "fr": "Interdit : hameçon à plusieurs pointes"
      }
     },
     {
@@ -1952,28 +1837,6 @@
       "uk": "Заборонено: гачок з одним вістрям понад 22 мм від вістря до цівки",
       "en": "Not allowed: a hook having a single point greater than 22 mm from point to shank",
       "fr": "Interdit : hameçon à une pointe de plus de 22 mm entre la pointe et la tige"
-     }
-    },
-    {
-     "sp": "all",
-     "from": "09-01",
-     "to": "03-31",
-     "type": "gear",
-     "lim": {
-      "uk": "Заборонено: гачок з кількома вістрями",
-      "en": "Not allowed: a hook having more than one point",
-      "fr": "Interdit : hameçon à plusieurs pointes"
-     }
-    },
-    {
-     "sp": "all",
-     "from": "12-31",
-     "to": "12-31",
-     "type": "gear",
-     "lim": {
-      "uk": "Заборонено: dead finfish other than roe",
-      "en": "Not allowed: dead finfish other than roe",
-      "fr": "Interdit : dead finfish other than roe"
      }
     }
    ],
@@ -2013,6 +1876,16 @@
       "fr": "Partie à marée du Fraser (secteur 29) : Saumon quinnat · Taille minimale (cm) : 30"
      },
      {
+      "uk": "Припливна частина Fraser (Area 29): Chum salmon · Закрито: вудка з гачком без зазубрини (1 січ – 31 бер)",
+      "en": "Tidal portion of the Fraser River (in Area 29): Chum salmon · Closed: barbless hook and line (Jan 1 – Mar 31)",
+      "fr": "Partie à marée du Fraser (secteur 29) : Saumon kéta · Fermé : ligne avec hameçon sans ardillon (1 janv. – 31 mars)"
+     },
+     {
+      "uk": "Припливна частина Fraser (Area 29): Coho salmon · Закрито: вудка з гачком без зазубрини (1 січ – 31 бер)",
+      "en": "Tidal portion of the Fraser River (in Area 29): Coho salmon · Closed: barbless hook and line (Jan 1 – Mar 31)",
+      "fr": "Partie à marée du Fraser (secteur 29) : Saumon coho · Fermé : ligne avec hameçon sans ardillon (1 janv. – 31 mars)"
+     },
+     {
       "uk": "Припливна частина Fraser (Area 29): Coho salmon · Мінімальний розмір (см): 25",
       "en": "Tidal portion of the Fraser River (in Area 29): Coho salmon · Minimum Size (cm): 25",
       "fr": "Partie à marée du Fraser (secteur 29) : Saumon coho · Taille minimale (cm) : 25"
@@ -2032,105 +1905,7 @@
       "en": "Tidal Portion of Fraser River (Area 29): Sockeye salmon · Closed: barbless hook and line (year round)",
       "fr": "Partie à marée du Fraser (secteur 29) : Saumon rouge · Fermé : ligne avec hameçon sans ardillon (toute l'année)"
      }
-    ]
-   }
-  },
-  {
-   "id": "a29-3",
-   "d": "a29",
-   "tidal": true,
-   "subs": [
-    "29-11",
-    "29-12",
-    "29-13",
-    "29-14",
-    "29-15",
-    "29-16",
-    "29-17"
-   ],
-   "subsLabel": "29-11…29-17",
-   "name": {
-    "uk": "Area 29: 29-11…29-17",
-    "en": "Area 29: 29-11…29-17",
-    "fr": "Secteur 29 : 29-11…29-17"
-   },
-   "rules": [
-    {
-     "sp": "all",
-     "from": "04-01",
-     "to": "03-31",
-     "type": "closed",
-     "lim": {
-      "uk": "Закрито для лосося (ліміт 0)",
-      "en": "Closed to salmon (limit 0)",
-      "fr": "Fermé au saumon (limite 0)"
-     }
-    },
-    {
-     "sp": "all",
-     "from": "12-31",
-     "to": "12-31",
-     "type": "gear",
-     "lim": {
-      "uk": "Заборонено: будь-яким способом",
-      "en": "Not allowed: any gear or method",
-      "fr": "Interdit : tout engin ou méthode"
-     }
-    },
-    {
-     "sp": "all",
-     "from": "04-01",
-     "to": "03-31",
-     "type": "gear",
-     "lim": {
-      "uk": "Заборонено: гачок із зазубриною",
-      "en": "Not allowed: barbed hook",
-      "fr": "Interdit : hameçon avec ardillon"
-     }
-    },
-    {
-     "sp": "all",
-     "from": "09-01",
-     "to": "03-31",
-     "type": "gear",
-     "lim": {
-      "uk": "Заборонено: гачок з одним вістрям понад 22 мм від вістря до цівки",
-      "en": "Not allowed: a hook having a single point greater than 22 mm from point to shank",
-      "fr": "Interdit : hameçon à une pointe de plus de 22 mm entre la pointe et la tige"
-     }
-    },
-    {
-     "sp": "all",
-     "from": "09-01",
-     "to": "03-31",
-     "type": "gear",
-     "lim": {
-      "uk": "Заборонено: гачок з кількома вістрями",
-      "en": "Not allowed: a hook having more than one point",
-      "fr": "Interdit : hameçon à plusieurs pointes"
-     }
-    },
-    {
-     "sp": "all",
-     "from": "12-31",
-     "to": "12-31",
-     "type": "gear",
-     "lim": {
-      "uk": "Заборонено: dead finfish other than roe",
-      "en": "Not allowed: dead finfish other than roe",
-      "fr": "Interdit : dead finfish other than roe"
-     }
-    }
-   ],
-   "notes": [
-    {
-     "uk": "Нагадування: In tidal waters, it is illegal to angle with a fishing line that has more than one hook, artificial lure or artificial fly attached, with the following exceptions: (1) When bait fishing, you may attach multiple hooks to hold a single piece of bait as long as the hooks are not arranged to catch more than one fish. (2) When fishing for herring, mackerel, northern anchovy, Pacific sand lance or Pacific sardine you may attach any number of hooks to a line. (3) In the tidal waters of the Fraser River (see area boundary description below), you may fish with two hooks, artificial lures or artificial flies (on one line).",
-     "en": "Reminder: In tidal waters, it is illegal to angle with a fishing line that has more than one hook, artificial lure or artificial fly attached, with the following exceptions: (1) When bait fishing, you may attach multiple hooks to hold a single piece of bait as long as the hooks are not arranged to catch more than one fish. (2) When fishing for herring, mackerel, northern anchovy, Pacific sand lance or Pacific sardine you may attach any number of hooks to a line. (3) In the tidal waters of the Fraser River (see area boundary description below), you may fish with two hooks, artificial lures or artificial flies (on one line).",
-     "fr": "Rappel : In tidal waters, it is illegal to angle with a fishing line that has more than one hook, artificial lure or artificial fly attached, with the following exceptions: (1) When bait fishing, you may attach multiple hooks to hold a single piece of bait as long as the hooks are not arranged to catch more than one fish. (2) When fishing for herring, mackerel, northern anchovy, Pacific sand lance or Pacific sardine you may attach any number of hooks to a line. (3) In the tidal waters of the Fraser River (see area boundary description below), you may fish with two hooks, artificial lures or artificial flies (on one line)."
-    }
-   ],
-   "asOf": "2026-12-31",
-   "subNotes": {
+    ],
     "29-11": [
      {
       "uk": "Припливна частина Fraser (Area 29): Закрито: від години після заходу до години перед сходом сонця (цілий рік)",
@@ -2156,6 +1931,16 @@
       "uk": "Припливна частина Fraser (Area 29): Chinook salmon · Мінімальний розмір (см): 30",
       "en": "Tidal portion of the Fraser River (in Area 29): Chinook salmon · Minimum Size (cm): 30",
       "fr": "Partie à marée du Fraser (secteur 29) : Saumon quinnat · Taille minimale (cm) : 30"
+     },
+     {
+      "uk": "Припливна частина Fraser (Area 29): Chum salmon · Закрито: вудка з гачком без зазубрини (1 січ – 31 бер)",
+      "en": "Tidal portion of the Fraser River (in Area 29): Chum salmon · Closed: barbless hook and line (Jan 1 – Mar 31)",
+      "fr": "Partie à marée du Fraser (secteur 29) : Saumon kéta · Fermé : ligne avec hameçon sans ardillon (1 janv. – 31 mars)"
+     },
+     {
+      "uk": "Припливна частина Fraser (Area 29): Coho salmon · Закрито: вудка з гачком без зазубрини (1 січ – 31 бер)",
+      "en": "Tidal portion of the Fraser River (in Area 29): Coho salmon · Closed: barbless hook and line (Jan 1 – Mar 31)",
+      "fr": "Partie à marée du Fraser (secteur 29) : Saumon coho · Fermé : ligne avec hameçon sans ardillon (1 janv. – 31 mars)"
      },
      {
       "uk": "Припливна частина Fraser (Area 29): Coho salmon · Мінімальний розмір (см): 25",
@@ -2205,6 +1990,16 @@
       "fr": "Partie à marée du Fraser (secteur 29) : Saumon quinnat · Taille minimale (cm) : 30"
      },
      {
+      "uk": "Припливна частина Fraser (Area 29): Chum salmon · Закрито: вудка з гачком без зазубрини (1 січ – 31 бер)",
+      "en": "Tidal portion of the Fraser River (in Area 29): Chum salmon · Closed: barbless hook and line (Jan 1 – Mar 31)",
+      "fr": "Partie à marée du Fraser (secteur 29) : Saumon kéta · Fermé : ligne avec hameçon sans ardillon (1 janv. – 31 mars)"
+     },
+     {
+      "uk": "Припливна частина Fraser (Area 29): Coho salmon · Закрито: вудка з гачком без зазубрини (1 січ – 31 бер)",
+      "en": "Tidal portion of the Fraser River (in Area 29): Coho salmon · Closed: barbless hook and line (Jan 1 – Mar 31)",
+      "fr": "Partie à marée du Fraser (secteur 29) : Saumon coho · Fermé : ligne avec hameçon sans ardillon (1 janv. – 31 mars)"
+     },
+     {
       "uk": "Припливна частина Fraser (Area 29): Coho salmon · Мінімальний розмір (см): 25",
       "en": "Tidal portion of the Fraser River (in Area 29): Coho salmon · Minimum Size (cm): 25",
       "fr": "Partie à marée du Fraser (secteur 29) : Saumon coho · Taille minimale (cm) : 25"
@@ -2250,6 +2045,16 @@
       "uk": "Припливна частина Fraser (Area 29): Chinook salmon · Мінімальний розмір (см): 30",
       "en": "Tidal portion of the Fraser River (in Area 29): Chinook salmon · Minimum Size (cm): 30",
       "fr": "Partie à marée du Fraser (secteur 29) : Saumon quinnat · Taille minimale (cm) : 30"
+     },
+     {
+      "uk": "Припливна частина Fraser (Area 29): Chum salmon · Закрито: вудка з гачком без зазубрини (1 січ – 31 бер)",
+      "en": "Tidal portion of the Fraser River (in Area 29): Chum salmon · Closed: barbless hook and line (Jan 1 – Mar 31)",
+      "fr": "Partie à marée du Fraser (secteur 29) : Saumon kéta · Fermé : ligne avec hameçon sans ardillon (1 janv. – 31 mars)"
+     },
+     {
+      "uk": "Припливна частина Fraser (Area 29): Coho salmon · Закрито: вудка з гачком без зазубрини (1 січ – 31 бер)",
+      "en": "Tidal portion of the Fraser River (in Area 29): Coho salmon · Closed: barbless hook and line (Jan 1 – Mar 31)",
+      "fr": "Partie à marée du Fraser (secteur 29) : Saumon coho · Fermé : ligne avec hameçon sans ardillon (1 janv. – 31 mars)"
      },
      {
       "uk": "Припливна частина Fraser (Area 29): Coho salmon · Мінімальний розмір (см): 25",
@@ -2299,6 +2104,16 @@
       "fr": "Partie à marée du Fraser (secteur 29) : Saumon quinnat · Taille minimale (cm) : 30"
      },
      {
+      "uk": "Припливна частина Fraser (Area 29): Chum salmon · Закрито: вудка з гачком без зазубрини (1 січ – 31 бер)",
+      "en": "Tidal portion of the Fraser River (in Area 29): Chum salmon · Closed: barbless hook and line (Jan 1 – Mar 31)",
+      "fr": "Partie à marée du Fraser (secteur 29) : Saumon kéta · Fermé : ligne avec hameçon sans ardillon (1 janv. – 31 mars)"
+     },
+     {
+      "uk": "Припливна частина Fraser (Area 29): Coho salmon · Закрито: вудка з гачком без зазубрини (1 січ – 31 бер)",
+      "en": "Tidal portion of the Fraser River (in Area 29): Coho salmon · Closed: barbless hook and line (Jan 1 – Mar 31)",
+      "fr": "Partie à marée du Fraser (secteur 29) : Saumon coho · Fermé : ligne avec hameçon sans ardillon (1 janv. – 31 mars)"
+     },
+     {
       "uk": "Припливна частина Fraser (Area 29): Coho salmon · Мінімальний розмір (см): 25",
       "en": "Tidal portion of the Fraser River (in Area 29): Coho salmon · Minimum Size (cm): 25",
       "fr": "Partie à marée du Fraser (secteur 29) : Saumon coho · Taille minimale (cm) : 25"
@@ -2344,6 +2159,16 @@
       "uk": "Припливна частина Fraser (Area 29): Chinook salmon · Мінімальний розмір (см): 30",
       "en": "Tidal portion of the Fraser River (in Area 29): Chinook salmon · Minimum Size (cm): 30",
       "fr": "Partie à marée du Fraser (secteur 29) : Saumon quinnat · Taille minimale (cm) : 30"
+     },
+     {
+      "uk": "Припливна частина Fraser (Area 29): Chum salmon · Закрито: вудка з гачком без зазубрини (1 січ – 31 бер)",
+      "en": "Tidal portion of the Fraser River (in Area 29): Chum salmon · Closed: barbless hook and line (Jan 1 – Mar 31)",
+      "fr": "Partie à marée du Fraser (secteur 29) : Saumon kéta · Fermé : ligne avec hameçon sans ardillon (1 janv. – 31 mars)"
+     },
+     {
+      "uk": "Припливна частина Fraser (Area 29): Coho salmon · Закрито: вудка з гачком без зазубрини (1 січ – 31 бер)",
+      "en": "Tidal portion of the Fraser River (in Area 29): Coho salmon · Closed: barbless hook and line (Jan 1 – Mar 31)",
+      "fr": "Partie à marée du Fraser (secteur 29) : Saumon coho · Fermé : ligne avec hameçon sans ardillon (1 janv. – 31 mars)"
      },
      {
       "uk": "Припливна частина Fraser (Area 29): Coho salmon · Мінімальний розмір (см): 25",
@@ -2393,6 +2218,16 @@
       "fr": "Partie à marée du Fraser (secteur 29) : Saumon quinnat · Taille minimale (cm) : 30"
      },
      {
+      "uk": "Припливна частина Fraser (Area 29): Chum salmon · Закрито: вудка з гачком без зазубрини (1 січ – 31 бер)",
+      "en": "Tidal portion of the Fraser River (in Area 29): Chum salmon · Closed: barbless hook and line (Jan 1 – Mar 31)",
+      "fr": "Partie à marée du Fraser (secteur 29) : Saumon kéta · Fermé : ligne avec hameçon sans ardillon (1 janv. – 31 mars)"
+     },
+     {
+      "uk": "Припливна частина Fraser (Area 29): Coho salmon · Закрито: вудка з гачком без зазубрини (1 січ – 31 бер)",
+      "en": "Tidal portion of the Fraser River (in Area 29): Coho salmon · Closed: barbless hook and line (Jan 1 – Mar 31)",
+      "fr": "Partie à marée du Fraser (secteur 29) : Saumon coho · Fermé : ligne avec hameçon sans ardillon (1 janv. – 31 mars)"
+     },
+     {
       "uk": "Припливна частина Fraser (Area 29): Coho salmon · Мінімальний розмір (см): 25",
       "en": "Tidal portion of the Fraser River (in Area 29): Coho salmon · Minimum Size (cm): 25",
       "fr": "Partie à marée du Fraser (secteur 29) : Saumon coho · Taille minimale (cm) : 25"
@@ -2438,6 +2273,16 @@
       "uk": "Припливна частина Fraser (Area 29): Chinook salmon · Мінімальний розмір (см): 30",
       "en": "Tidal portion of the Fraser River (in Area 29): Chinook salmon · Minimum Size (cm): 30",
       "fr": "Partie à marée du Fraser (secteur 29) : Saumon quinnat · Taille minimale (cm) : 30"
+     },
+     {
+      "uk": "Припливна частина Fraser (Area 29): Chum salmon · Закрито: вудка з гачком без зазубрини (1 січ – 31 бер)",
+      "en": "Tidal portion of the Fraser River (in Area 29): Chum salmon · Closed: barbless hook and line (Jan 1 – Mar 31)",
+      "fr": "Partie à marée du Fraser (secteur 29) : Saumon kéta · Fermé : ligne avec hameçon sans ardillon (1 janv. – 31 mars)"
+     },
+     {
+      "uk": "Припливна частина Fraser (Area 29): Coho salmon · Закрито: вудка з гачком без зазубрини (1 січ – 31 бер)",
+      "en": "Tidal portion of the Fraser River (in Area 29): Coho salmon · Closed: barbless hook and line (Jan 1 – Mar 31)",
+      "fr": "Partie à marée du Fraser (secteur 29) : Saumon coho · Fermé : ligne avec hameçon sans ardillon (1 janv. – 31 mars)"
      },
      {
       "uk": "Припливна частина Fraser (Area 29): Coho salmon · Мінімальний розмір (см): 25",
